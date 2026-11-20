@@ -1,0 +1,521 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineSystem.cmake:200 (message)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      The target system is: Generic -  - powerpc
+      The host system is: Linux - 6.18.33.1-microsoft-standard-WSL2 - x86_64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc 
+      Build flags: -mcpu=cell;-fno-pic
+      Id flags:  
+      
+      The output was:
+      0
+      /home/user/xsdk-gcc/powerpc-xsdk-elf/bin/ld: warning: cannot find entry symbol _start; defaulting to 018000b0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/user/xbox-browser/phase3_browser/build/CMakeFiles/3.31.6/CompilerIdC/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ 
+      Build flags: -mcpu=cell;-fno-pic
+      Id flags:  
+      
+      The output was:
+      0
+      /home/user/xsdk-gcc/powerpc-xsdk-elf/bin/ld: warning: cannot find entry symbol _start; defaulting to 018000b0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is GNU, found in:
+        /home/user/xbox-browser/phase3_browser/build/CMakeFiles/3.31.6/CompilerIdCXX/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u"
+      binary: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "-mcpu=cell -fno-pic"
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: "-static -nostdlib -T /home/user/xsdk/src/xsdk.ld"
+      CMAKE_USER_MAKE_RULES_OVERRIDE: "/home/user/xsdk/cmake/xsdk_rules.cmake"
+      XSDK_TOOLCHAIN: "/home/user/xsdk-gcc"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6bc52/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_6bc52.dir/build.make CMakeFiles/cmTC_6bc52.dir/build
+        gmake[1]: Entering directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u'
+        Building C object CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc  -isystem /home/user/xsdk/include -mcpu=cell -fno-pic    -v -o CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj -c /usr/share/cmake-3.31/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc
+        Target: powerpc-xsdk-elf
+        Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 15.3.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/'
+         /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/cc1 -quiet -v -D __XSDK__ -D __DYNAMIC_REENT__ -isystem /home/user/xsdk/include /usr/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_6bc52.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cell -mpowerpc64 -version -fno-pic -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 -fno-tree-vectorize -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse -o /tmp/ccz2oYrb.s
+        GNU C23 (GCC) version 15.3.0 (powerpc-xsdk-elf)
+        	compiled by GNU C version 14.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/sys-include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/user/xsdk/include
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include
+        End of search list.
+        Compiler executable checksum: 9690e1f8b8b6a5a8526ad7f742ed1a05
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/'
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/as -mcell -many -mxsdk -mbig -o CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj /tmp/ccz2oYrb.s
+        COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/
+        LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_6bc52
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6bc52.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc
+        COLLECT_LTO_WRAPPER=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper
+        Target: powerpc-xsdk-elf
+        Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 15.3.0 (GCC) 
+        COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/
+        LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_6bc52' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_6bc52.'
+         /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2 -plugin /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so -plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cccejSsA.res -V -dn -Bstatic -o cmTC_6bc52 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc --end-group -T /home/user/xsdk/src/xsdk.ld
+        GNU ld (GNU Binutils) 2.47.20260726
+          Supported emulations:
+           elf32ppc
+           elf32ppclinux
+           elf32lppc
+           elf32lppclinux
+           elf64ppc
+           elf64lppc
+           elf32ppcsim
+           elf32lppcsim
+        COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_6bc52' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_6bc52.'
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc -mcpu=cell -fno-pic  -static -nostdlib -T /home/user/xsdk/src/xsdk.ld -v CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj -o cmTC_6bc52 -Wl,--start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+        gmake[1]: Leaving directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/user/xsdk/include]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include]
+        end of search list found
+        collapse include dir [/home/user/xsdk/include] ==> [/home/user/xsdk/include]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/include]
+        implicit include dirs: [/home/user/xsdk/include;/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include;/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed;/home/user/xsdk-gcc/powerpc-xsdk-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6bc52/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_6bc52.dir/build.make CMakeFiles/cmTC_6bc52.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u']
+        ignore line: [Building C object CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj]
+        ignore line: [/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc  -isystem /home/user/xsdk/include -mcpu=cell -fno-pic    -v -o CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj -c /usr/share/cmake-3.31/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc]
+        ignore line: [Target: powerpc-xsdk-elf]
+        ignore line: [Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 15.3.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/']
+        ignore line: [ /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/cc1 -quiet -v -D __XSDK__ -D __DYNAMIC_REENT__ -isystem /home/user/xsdk/include /usr/share/cmake-3.31/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_6bc52.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mcpu=cell -mpowerpc64 -version -fno-pic -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 -fno-tree-vectorize -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse -o /tmp/ccz2oYrb.s]
+        ignore line: [GNU C23 (GCC) version 15.3.0 (powerpc-xsdk-elf)]
+        ignore line: [	compiled by GNU C version 14.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/sys-include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/user/xsdk/include]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 9690e1f8b8b6a5a8526ad7f742ed1a05]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/']
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/as -mcell -many -mxsdk -mbig -o CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj /tmp/ccz2oYrb.s]
+        ignore line: [COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_6bc52]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6bc52.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper]
+        ignore line: [Target: powerpc-xsdk-elf]
+        ignore line: [Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 15.3.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_6bc52' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_6bc52.']
+        link line: [ /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2 -plugin /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so -plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper -plugin-opt=-fresolution=/tmp/cccejSsA.res -V -dn -Bstatic -o cmTC_6bc52 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc --end-group -T /home/user/xsdk/src/xsdk.ld]
+          arg [/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cccejSsA.res] ==> ignore
+          arg [-V] ==> ignore
+          arg [-dn] ==> ignore
+          arg [-Bstatic] ==> search static
+          arg [-o] ==> ignore
+          arg [cmTC_6bc52] ==> ignore
+          arg [-L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0] ==> dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0]
+          arg [-L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib] ==> dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib]
+          arg [CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj] ==> ignore
+          arg [--start-group] ==> ignore
+          arg [-lstdc++] ==> lib [SEARCH_STATIC:stdc++]
+          arg [/home/user/xsdk/build/libxsdk.a] ==> lib [/home/user/xsdk/build/libxsdk.a]
+          arg [-lc] ==> lib [c]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--end-group] ==> ignore
+          arg [-T] ==> ignore
+          arg [/home/user/xsdk/src/xsdk.ld] ==> ignore
+        ignore line: [GNU ld (GNU Binutils) 2.47.20260726]
+        ignore line: [  Supported emulations:]
+        ignore line: [   elf32ppc]
+        ignore line: [   elf32ppclinux]
+        ignore line: [   elf32lppc]
+        ignore line: [   elf32lppclinux]
+        ignore line: [   elf64ppc]
+        ignore line: [   elf64lppc]
+        ignore line: [   elf32ppcsim]
+        ignore line: [   elf32lppcsim]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_6bc52' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_6bc52.']
+        ignore line: [/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc -mcpu=cell -fno-pic  -static -nostdlib -T /home/user/xsdk/src/xsdk.ld -v CMakeFiles/cmTC_6bc52.dir/CMakeCCompilerABI.c.obj -o cmTC_6bc52 -Wl --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc -Wl --end-group]
+        ignore line: [gmake[1]: Leaving directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-ONd21u']
+        ignore line: []
+        ignore line: []
+        search lib [SEARCH_STATIC:stdc++] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib/libstdc++.a]
+        collapse library dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0]
+        collapse library dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib]
+        implicit libs: [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib/libstdc++.a;/home/user/xsdk/build/libxsdk.a;c;m;gcc]
+        implicit objs: []
+        implicit dirs: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0;/home/user/xsdk-gcc/powerpc-xsdk-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:74 (try_compile)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ"
+      binary: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "-mcpu=cell -fno-pic"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_EXE_LINKER_FLAGS: "-static -nostdlib -T /home/user/xsdk/src/xsdk.ld"
+      CMAKE_USER_MAKE_RULES_OVERRIDE: "/home/user/xsdk/cmake/xsdk_rules.cmake"
+      XSDK_TOOLCHAIN: "/home/user/xsdk-gcc"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_328f3/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_328f3.dir/build.make CMakeFiles/cmTC_328f3.dir/build
+        gmake[1]: Entering directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ'
+        Building CXX object CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++  -isystem /home/user/xsdk/include -mcpu=cell -fno-pic    -v -o CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp
+        Using built-in specs.
+        COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++
+        Target: powerpc-xsdk-elf
+        Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 15.3.0 (GCC) 
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/'
+         /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/cc1plus -quiet -v -D_GNU_SOURCE -D __XSDK__ -D __DYNAMIC_REENT__ -isystem /home/user/xsdk/include /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_328f3.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cell -mpowerpc64 -version -fno-pic -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 -fno-tree-vectorize -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse -o /tmp/ccQAZ83i.s
+        GNU C++17 (GCC) version 15.3.0 (powerpc-xsdk-elf)
+        	compiled by GNU C version 14.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version none
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/sys-include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /home/user/xsdk/include
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/backward
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include
+        End of search list.
+        Compiler executable checksum: 895c2f739068270b4ecf3275ca0d23fc
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/'
+         /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/as -mcell -many -mxsdk -mbig -o CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj /tmp/ccQAZ83i.s
+        COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/
+        LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/
+        COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_328f3
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_328f3.dir/link.txt --verbose=1
+        Using built-in specs.
+        COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++
+        COLLECT_LTO_WRAPPER=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper
+        Target: powerpc-xsdk-elf
+        Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c,c++ --enable-threads=posix
+        Thread model: posix
+        Supported LTO compression algorithms: zlib
+        gcc version 15.3.0 (GCC) 
+        COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/
+        LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/
+        COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_328f3' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_328f3.'
+         /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2 -plugin /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so -plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccgGiYum.res -V -dn -Bstatic -o cmTC_328f3 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc --end-group -T /home/user/xsdk/src/xsdk.ld
+        GNU ld (GNU Binutils) 2.47.20260726
+          Supported emulations:
+           elf32ppc
+           elf32ppclinux
+           elf32lppc
+           elf32lppclinux
+           elf64ppc
+           elf64lppc
+           elf32ppcsim
+           elf32lppcsim
+        COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_328f3' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_328f3.'
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ -mcpu=cell -fno-pic  -static -nostdlib -T /home/user/xsdk/src/xsdk.ld -v CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_328f3 -Wl,--start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+        gmake[1]: Leaving directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:182 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/home/user/xsdk/include]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/backward]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+          add: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include]
+        end of search list found
+        collapse include dir [/home/user/xsdk/include] ==> [/home/user/xsdk/include]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/backward] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/backward]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+        collapse include dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/include]
+        implicit include dirs: [/home/user/xsdk/include;/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0;/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf;/home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/backward;/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include;/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed;/home/user/xsdk-gcc/powerpc-xsdk-elf/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/CMakeDetermineCompilerABI.cmake:218 (message)"
+      - "/usr/share/cmake-3.31/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:3 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(\\.[a-z]+)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(\\.[a-z]+)?))("|,| |$)]
+        ignore line: [Change Dir: '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_328f3/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_328f3.dir/build.make CMakeFiles/cmTC_328f3.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ']
+        ignore line: [Building CXX object CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj]
+        ignore line: [/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++  -isystem /home/user/xsdk/include -mcpu=cell -fno-pic    -v -o CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj -c /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++]
+        ignore line: [Target: powerpc-xsdk-elf]
+        ignore line: [Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 15.3.0 (GCC) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/']
+        ignore line: [ /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/cc1plus -quiet -v -D_GNU_SOURCE -D __XSDK__ -D __DYNAMIC_REENT__ -isystem /home/user/xsdk/include /usr/share/cmake-3.31/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_328f3.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mcpu=cell -mpowerpc64 -version -fno-pic -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 -fno-tree-vectorize -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse -o /tmp/ccQAZ83i.s]
+        ignore line: [GNU C++17 (GCC) version 15.3.0 (powerpc-xsdk-elf)]
+        ignore line: [	compiled by GNU C version 14.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version none]
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/sys-include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /home/user/xsdk/include]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include/c++/15.3.0/backward]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include-fixed]
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: 895c2f739068270b4ecf3275ca0d23fc]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/']
+        ignore line: [ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/as -mcell -many -mxsdk -mbig -o CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj /tmp/ccQAZ83i.s]
+        ignore line: [COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-isystem' '/home/user/xsdk/include' '-mcpu=cell' '-fno-pic' '-v' '-o' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_328f3]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_328f3.dir/link.txt --verbose=1]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++]
+        ignore line: [COLLECT_LTO_WRAPPER=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper]
+        ignore line: [Target: powerpc-xsdk-elf]
+        ignore line: [Configured with: /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix : (reconfigured) /home/user/xsdk-gcc-work/src/gcc-15.3.0/configure --target=powerpc-xsdk-elf --prefix=/home/user/xsdk-gcc --disable-nls --disable-multilib --with-cpu=cell --with-newlib --disable-shared --disable-tls --with-specs='-D__XSDK__ -D__DYNAMIC_REENT__ -mpowerpc64 -ffixed-cr2 -ffixed-cr3 -ffixed-cr4 -ffixed-cr5 -ffixed-cr6 -ffixed-cr7 %{!ftree-vectorize:-fno-tree-vectorize} -fno-optimize-sibling-calls -fno-reorder-blocks-and-partition -fno-gcse' --enable-initfini-array --disable-libssp --disable-libquadmath --disable-libgomp --disable-libitm --disable-libsanitizer --disable-libvtv --enable-languages=c c++ --enable-threads=posix]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib]
+        ignore line: [gcc version 15.3.0 (GCC) ]
+        ignore line: [COMPILER_PATH=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/bin/]
+        ignore line: [LIBRARY_PATH=/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/:/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_328f3' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_328f3.']
+        link line: [ /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2 -plugin /home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so -plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper -plugin-opt=-fresolution=/tmp/ccgGiYum.res -V -dn -Bstatic -o cmTC_328f3 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0 -L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc --end-group -T /home/user/xsdk/src/xsdk.ld]
+          arg [/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/home/user/xsdk-gcc/libexec/gcc/powerpc-xsdk-elf/15.3.0/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccgGiYum.res] ==> ignore
+          arg [-V] ==> ignore
+          arg [-dn] ==> ignore
+          arg [-Bstatic] ==> search static
+          arg [-o] ==> ignore
+          arg [cmTC_328f3] ==> ignore
+          arg [-L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0] ==> dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0]
+          arg [-L/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib] ==> dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib]
+          arg [CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj] ==> ignore
+          arg [--start-group] ==> ignore
+          arg [-lstdc++] ==> lib [SEARCH_STATIC:stdc++]
+          arg [/home/user/xsdk/build/libxsdk.a] ==> lib [/home/user/xsdk/build/libxsdk.a]
+          arg [-lc] ==> lib [c]
+          arg [-lm] ==> lib [m]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--end-group] ==> ignore
+          arg [-T] ==> ignore
+          arg [/home/user/xsdk/src/xsdk.ld] ==> ignore
+        ignore line: [GNU ld (GNU Binutils) 2.47.20260726]
+        ignore line: [  Supported emulations:]
+        ignore line: [   elf32ppc]
+        ignore line: [   elf32ppclinux]
+        ignore line: [   elf32lppc]
+        ignore line: [   elf32lppclinux]
+        ignore line: [   elf64ppc]
+        ignore line: [   elf64lppc]
+        ignore line: [   elf32ppcsim]
+        ignore line: [   elf32lppcsim]
+        ignore line: [COLLECT_GCC_OPTIONS='-mcpu=cell' '-fno-pic' '-static' '-nostdlib' '-T' '/home/user/xsdk/src/xsdk.ld' '-v' '-o' 'cmTC_328f3' '-D' '__XSDK__' '-D' '__DYNAMIC_REENT__' '-mpowerpc64' '-ffixed-cr2' '-ffixed-cr3' '-ffixed-cr4' '-ffixed-cr5' '-ffixed-cr6' '-ffixed-cr7' '-fno-tree-vectorize' '-fno-optimize-sibling-calls' '-fno-reorder-blocks-and-partition' '-fno-gcse' '-dumpdir' 'cmTC_328f3.']
+        ignore line: [/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ -mcpu=cell -fno-pic  -static -nostdlib -T /home/user/xsdk/src/xsdk.ld -v CMakeFiles/cmTC_328f3.dir/CMakeCXXCompilerABI.cpp.obj -o cmTC_328f3 -Wl --start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc -Wl --end-group]
+        ignore line: [gmake[1]: Leaving directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-gAjrBQ']
+        ignore line: []
+        ignore line: []
+        search lib [SEARCH_STATIC:stdc++] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib/libstdc++.a]
+        collapse library dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0] ==> [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0]
+        collapse library dir [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/../../../../powerpc-xsdk-elf/lib] ==> [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib]
+        implicit libs: [/home/user/xsdk-gcc/powerpc-xsdk-elf/lib/libstdc++.a;/home/user/xsdk/build/libxsdk.a;c;m;gcc]
+        implicit objs: []
+        implicit dirs: [/home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0;/home/user/xsdk-gcc/powerpc-xsdk-elf/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.31/Modules/Internal/CheckSourceCompiles.cmake:108 (try_compile)"
+      - "/usr/share/cmake-3.31/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.31/Modules/CheckCCompilerFlag.cmake:56 (cmake_check_compiler_flag)"
+      - "/home/user/mbedtls-xenon/CMakeLists.txt:227 (CHECK_C_COMPILER_FLAG)"
+    checks:
+      - "Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS"
+    directories:
+      source: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5"
+      binary: "/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5"
+    cmakeVariables:
+      CMAKE_C_FLAGS: "-mcpu=cell -fno-pic -Wall -Wextra -Wwrite-strings -Wmissing-prototypes -Wformat=2 -Wno-format-nonliteral -Wvla -Wlogical-op -Wshadow"
+      CMAKE_EXE_LINKER_FLAGS: "-static -nostdlib -T /home/user/xsdk/src/xsdk.ld"
+      CMAKE_USER_MAKE_RULES_OVERRIDE: "/home/user/xsdk/cmake/xsdk_rules.cmake"
+      XSDK_TOOLCHAIN: "/home/user/xsdk-gcc"
+    buildResult:
+      variable: "C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS"
+      cached: true
+      stdout: |
+        Change Dir: '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_bfffa/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_bfffa.dir/build.make CMakeFiles/cmTC_bfffa.dir/build
+        gmake[1]: Entering directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5'
+        Building C object CMakeFiles/cmTC_bfffa.dir/src.c.obj
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc -DC_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS -isystem /home/user/xsdk/include -mcpu=cell -fno-pic -Wall -Wextra -Wwrite-strings -Wmissing-prototypes -Wformat=2 -Wno-format-nonliteral -Wvla -Wlogical-op -Wshadow    -Wformat-signedness -o CMakeFiles/cmTC_bfffa.dir/src.c.obj -c /home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5/src.c
+        Linking C executable cmTC_bfffa
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bfffa.dir/link.txt --verbose=1
+        /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc -mcpu=cell -fno-pic -Wall -Wextra -Wwrite-strings -Wmissing-prototypes -Wformat=2 -Wno-format-nonliteral -Wvla -Wlogical-op -Wshadow  -static -nostdlib -T /home/user/xsdk/src/xsdk.ld  CMakeFiles/cmTC_bfffa.dir/src.c.obj -o cmTC_bfffa -Wl,--start-group -lstdc++ /home/user/xsdk/build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
+        gmake[1]: Leaving directory '/home/user/xbox-browser/phase3_browser/build/CMakeFiles/CMakeScratch/TryCompile-pcX3n5'
+        
+      exitCode: 0
+...

@@ -1,0 +1,2 @@
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ar qc libimgui.a "CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj" "CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj" "CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj" "CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj" "CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj"
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ranlib libimgui.a

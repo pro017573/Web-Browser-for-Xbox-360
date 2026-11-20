@@ -1,0 +1,2 @@
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ar qc libeverest.a CMakeFiles/everest.dir/library/everest.c.obj CMakeFiles/everest.dir/library/x25519.c.obj CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ranlib libeverest.a
