@@ -1,0 +1,12 @@
+Xbox 360 Web Browser diagnostics
+Built Dec  6 2026 11:22:54
+
+Theme colors: accent 2E8B57, background 08140E, toolbar 123322, text FFFFFF (preset -1)
+Homepage: Mojeek   Search engine: Mojeek   Custom homepage text: 
+Startup: homepage   Confirm exit: 0   JavaScript: 1   Script time limit option: 4
+User-agent: Xbox 360 (default)
+Network timeout: 10 s
+Cursor: shape 2 size 4 speed 5  Scroll speed 4 inverted 0  Vibration 2
+Display: hints 1 diagnostics 0 high contrast 0
+
+The full log is in game:\xbrowser.log

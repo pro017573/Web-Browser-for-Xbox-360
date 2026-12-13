@@ -1,0 +1,81 @@
+log: game:\xbrowser.log
+log: named after \Device\Mass0\xbox 360 browser\build\xbrowser.xex
+log: no net_log.txt beside the .xex, so not over the network
+xbrowser: start (built Dec  6 2026 11:22:54)
+xbrowser: main.cpp was compiled WITH optimization
+display: 1280x720 scaled to the 1360x768 output
+display: the line counter reached 720 after 32014 us
+display: 1280x720 scaled to the 1360x768 output
+display: the line counter reached 720 after 22032 us
+settings: loaded
+worker: network thread started
+http: GET https://duckduckgo.com/
+settings: loaded
+tls: the console's clock reads 2026-12-07 21:20:21 UTC (certificates are checked against it)
+tls: ready, certificate verification is REQUIRED
+tls: TLSv1.2 with duckduckgo.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 260537 bytes
+perf: network fetch of https://duckduckgo.com/ took 1453 ms (260537 bytes)
+js: engine self-test PASSED: 2,4,6|{"a":1}|true|4|0.30|1|function
+js: this CPU stores typed arrays big-endian
+js: DOM self-test: ok
+perf: parse+style 369 ms, layout 0 ms, html 257451 bytes
+nav: showing https://duckduckgo.com/, title "DuckDuckGo - Protection. Privacy. Peace of mind.", content height 0 px, built in 380 ms
+settings: saved
+http: GET https://duckduckgo.com/
+tls: TLSv1.2 with duckduckgo.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 260537 bytes
+perf: network fetch of https://duckduckgo.com/ took 905 ms (260537 bytes)
+perf: parse+style 379 ms, layout 0 ms, html 257451 bytes
+nav: showing https://duckduckgo.com/, title "DuckDuckGo - Protection. Privacy. Peace of mind.", content height 0 px, built in 409 ms
+address: "mojeek.com" -> https://mojeek.com
+http: GET https://mojeek.com
+tls: TLSv1.2 with mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 301, 169 bytes
+http: redirect to https://www.mojeek.com/
+http: GET https://www.mojeek.com/
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 7217 bytes
+http: GET https://www.mojeek.com/css/style.css?v=2.120
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 366356 bytes
+css: https://www.mojeek.com/css/style.css?v=2.120 -> status 200, 365613 bytes
+css: kept 364825 of 365613 bytes
+http: GET https://www.mojeek.com/js/vendor/jquery-3.2.1.min.js?v=1.264
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 87400 bytes
+js: script https://www.mojeek.com/js/vendor/jquery-3.2.1.min.js?v=1.264 -> status 200, 86659 bytes
+http: GET https://www.mojeek.com/js/main.js?v=1.264
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 26244 bytes
+js: script https://www.mojeek.com/js/main.js?v=1.264 -> status 200, 25502 bytes
+perf: network fetch of https://mojeek.com took 6636 ms (7386 bytes)
+js: page ready for scripts: parse 5 ms, DOM build 41 ms, 2 scripts queued (2 external)
+js: external script https://www.mojeek.com/js/vendor/jquery-3.2.1.min.js?v=1.264 supplied
+js: external script https://www.mojeek.com/js/main.js?v=1.264 supplied
+css: applied https://www.mojeek.com/css/style.css?v=2.120 (364825 bytes)
+img: queued #1 https://www.mojeek.com/logos/logo_cc.svg
+img: queued #2 https://www.mojeek.com/images/sprites.svg?v=1.16
+img: GET https://www.mojeek.com/logos/logo_cc.svg
+http: GET https://www.mojeek.com/logos/logo_cc.svg
+perf: parse+style 975 ms, layout 2 ms, html 6585 bytes
+nav: showing https://www.mojeek.com/, title "Mojeek", content height 608 px, built in 1012 ms
+js[WARN]: unsupported: document.cookie (cookies are not supported yet; reads as empty)
+js[WARN]: unsupported: matchMedia (always reports no match)
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+http: status 200, 5100 bytes
+img: reply ok=1 status=200 type="image/svg+xml" 4369 bytes in 505 ms, first bytes 3C 3F 78 6D, final url https://www.mojeek.com/logos/logo_cc.svg
+img: decoded 512x153, kept 512x153 in a 512x256 texture
+img: GET https://www.mojeek.com/images/sprites.svg?v=1.16
+http: GET https://www.mojeek.com/images/sprites.svg?v=1.16
+tls: TLSv1.2 with www.mojeek.com, TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256, certificate verified
+js: page changed by scripts, rebuilding (9427 bytes)
+css: applied https://www.mojeek.com/css/style.css?v=2.120 (364825 bytes)
+perf: parse+style 1030 ms, layout 2 ms, html 9427 bytes
+images: relayout took 1095 ms, content height 608 px
+img: first draw of https://www.mojeek.com/logos/logo_cc.svg, layout box 167x50 at y 92
+http: status 200, 479068 bytes
+img: reply ok=1 status=200 type="image/svg+xml" 478334 bytes in 5329 ms, first bytes 3C 73 76 67, final url https://www.mojeek.com/images/sprites.svg?v=1.16
+img: decoded 128x93, kept 128x93 in a 128x128 texture
+img: first draw of https://www.mojeek.com/images/sprites.svg?v=1.16, layout box 670x15739 at y -6223
+images: layout-only refresh took 3 ms, content height 608 px
