@@ -40,6 +40,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/user/xbox-browser/phase3_browser/build/mbedtls/pkgconfig/install_local_manifest.txt"
+  file(WRITE "/home/user/xbox-browser/Web360/build2/mbedtls/pkgconfig/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

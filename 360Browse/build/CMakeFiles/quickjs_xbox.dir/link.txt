@@ -1,0 +1,2 @@
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ar qc libquickjs_xbox.a CMakeFiles/quickjs_xbox.dir/home/user/quickjs/quickjs.c.obj CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libregexp.c.obj CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libunicode.c.obj CMakeFiles/quickjs_xbox.dir/home/user/quickjs/dtoa.c.obj
+/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-ranlib libquickjs_xbox.a

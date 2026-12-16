@@ -46,11 +46,17 @@ target_include_directories(quickjs_xbox PUBLIC "${QJS_DIR}")
 target_compile_definitions(quickjs_xbox PRIVATE _GNU_SOURCE "CONFIG_VERSION=\"xbox\"")
 target_compile_options(quickjs_xbox PRIVATE -w)
 
-add_executable(xbrowser main.cpp http.cpp imgdec.cpp js.cpp jsprelude.cpp testpages.cpp
+add_executable(xbrowser main.cpp http.cpp imgdec.cpp js.cpp jsprelude.cpp media.cpp settings.cpp xbox_shims.c
         "${IMGUI_DIR}/backends/imgui_impl_xsdk.cpp")
 set_target_properties(xbrowser PROPERTIES CXX_STANDARD 17)
 target_compile_options(xbrowser PRIVATE -Wall)
 target_link_libraries(xbrowser PRIVATE imgui litehtml_xbox quickjs_xbox mbedtls)
 target_include_directories(xbrowser PRIVATE "${MBEDTLS_DIR}/include" "${STB_DIR}")
 configure_file("${MBEDTLS_DIR}/programs/xsdk/cacert.pem" "${CMAKE_BINARY_DIR}/cacert.pem" COPYONLY)
+set(FF_DIR "$ENV{HOME}/xbox-browser/ffmpeg-install")
+target_include_directories(xbrowser PRIVATE "${FF_DIR}/include")
+target_link_libraries(xbrowser PRIVATE
+        "${FF_DIR}/lib/libavformat.a" "${FF_DIR}/lib/libavcodec.a"
+        "${FF_DIR}/lib/libswscale.a" "${FF_DIR}/lib/libswresample.a"
+        "${FF_DIR}/lib/libavutil.a" m)
 xsdk_add_xex(xbrowser)

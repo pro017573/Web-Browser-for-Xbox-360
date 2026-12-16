@@ -1,5 +1,5 @@
 CMakeFiles/xbrowser.dir/main.cpp.obj: \
- /home/user/xbox-browser/phase3_browser/main.cpp \
+ /home/user/xbox-browser/Web360/main.cpp \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/algorithm \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/stl_algobase.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf/bits/c++config.h \
@@ -262,6 +262,10 @@ CMakeFiles/xbrowser.dir/main.cpp.obj: \
  /home/user/xsdk/include/xsdk/log.h \
  /home/user/xsdk/include/xsdk/present.h \
  /home/user/xsdk/include/xsdk/display.h \
- /home/user/xsdk/include/xsdk/splash.h \
- /home/user/xbox-browser/phase3_browser/http.h \
- /home/user/xbox-browser/phase3_browser/imgdec.h
+ /home/user/xsdk/include/xsdk/splash.h /home/user/xsdk/include/xsdk/xam.h \
+ /home/user/xbox-browser/Web360/http.h \
+ /home/user/xbox-browser/Web360/media.h \
+ /home/user/xbox-browser/Web360/js.h /home/user/quickjs/quickjs.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/math.h \
+ /home/user/xbox-browser/Web360/settings.h \
+ /home/user/xbox-browser/Web360/imgdec.h

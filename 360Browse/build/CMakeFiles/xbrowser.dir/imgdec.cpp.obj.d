@@ -1,6 +1,6 @@
 CMakeFiles/xbrowser.dir/imgdec.cpp.obj: \
- /home/user/xbox-browser/phase3_browser/imgdec.cpp \
- /home/user/xbox-browser/phase3_browser/imgdec.h \
+ /home/user/xbox-browser/Web360/imgdec.cpp \
+ /home/user/xbox-browser/Web360/imgdec.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/cstdint \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf/bits/c++config.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf/bits/os_defines.h \
@@ -114,4 +114,23 @@ CMakeFiles/xbrowser.dir/imgdec.cpp.obj: \
  /home/user/stb/stb_image.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/stdlib.h \
  /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include/limits.h \
- /home/user/xsdk-gcc/powerpc-xsdk-elf/include/assert.h
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/assert.h \
+ /home/user/xbox-browser/Web360/nanosvg.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/math.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/cmath \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/math.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/specfun.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/limits \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/gamma.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/special_function_util.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/bessel_function.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/beta_function.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/ell_integral.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/exp_integral.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/hypergeometric.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/legendre_function.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/modified_bessel_func.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/poly_hermite.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/poly_laguerre.tcc \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/tr1/riemann_zeta.tcc \
+ /home/user/xbox-browser/Web360/nanosvgrast.h

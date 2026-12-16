@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 # Include any dependencies generated for this target.
 include mbedtls/3rdparty/everest/CMakeFiles/everest.dir/depend.make
@@ -75,44 +75,44 @@ mbedtls/3rdparty/everest/CMakeFiles/everest.dir/codegen:
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/flags.make
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj: /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj -MF CMakeFiles/everest.dir/library/everest.c.obj.d -o CMakeFiles/everest.dir/library/everest.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj"
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj -MF CMakeFiles/everest.dir/library/everest.c.obj.d -o CMakeFiles/everest.dir/library/everest.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/everest.dir/library/everest.c.i"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c > CMakeFiles/everest.dir/library/everest.c.i
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c > CMakeFiles/everest.dir/library/everest.c.i
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/everest.dir/library/everest.c.s"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c -o CMakeFiles/everest.dir/library/everest.c.s
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/everest.c -o CMakeFiles/everest.dir/library/everest.c.s
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/flags.make
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj: /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj -MF CMakeFiles/everest.dir/library/x25519.c.obj.d -o CMakeFiles/everest.dir/library/x25519.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj"
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj -MF CMakeFiles/everest.dir/library/x25519.c.obj.d -o CMakeFiles/everest.dir/library/x25519.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/everest.dir/library/x25519.c.i"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c > CMakeFiles/everest.dir/library/x25519.c.i
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c > CMakeFiles/everest.dir/library/x25519.c.i
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/everest.dir/library/x25519.c.s"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c -o CMakeFiles/everest.dir/library/x25519.c.s
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/x25519.c -o CMakeFiles/everest.dir/library/x25519.c.s
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/flags.make
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj: /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj -MF CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj.d -o CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building C object mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj"
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj -MF CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj.d -o CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj -c /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.i"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c > CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.i
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c > CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.i
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.s"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c -o CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.s
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && /home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/mbedtls-xenon/3rdparty/everest/library/Hacl_Curve25519_joined.c -o CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.s
 
 # Object files for target everest
 everest_OBJECTS = \
@@ -128,19 +128,19 @@ mbedtls/3rdparty/everest/libeverest.a: mbedtls/3rdparty/everest/CMakeFiles/evere
 mbedtls/3rdparty/everest/libeverest.a: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj
 mbedtls/3rdparty/everest/libeverest.a: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build.make
 mbedtls/3rdparty/everest/libeverest.a: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking C static library libeverest.a"
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -P CMakeFiles/everest.dir/cmake_clean_target.cmake
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/everest.dir/link.txt --verbose=$(VERBOSE)
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking C static library libeverest.a"
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -P CMakeFiles/everest.dir/cmake_clean_target.cmake
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/everest.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build: mbedtls/3rdparty/everest/libeverest.a
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/clean:
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -P CMakeFiles/everest.dir/cmake_clean.cmake
+	cd /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest && $(CMAKE_COMMAND) -P CMakeFiles/everest.dir/cmake_clean.cmake
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/clean
 
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/depend:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/phase3_browser /home/user/mbedtls-xenon/3rdparty/everest /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest /home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/Web360 /home/user/mbedtls-xenon/3rdparty/everest /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest /home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/depend
 

@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 # Include any dependencies generated for this target.
 include CMakeFiles/xbrowser.dir/depend.make
@@ -73,51 +73,121 @@ CMakeFiles/xbrowser.dir/codegen:
 .PHONY : CMakeFiles/xbrowser.dir/codegen
 
 CMakeFiles/xbrowser.dir/main.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
-CMakeFiles/xbrowser.dir/main.cpp.obj: /home/user/xbox-browser/phase3_browser/main.cpp
+CMakeFiles/xbrowser.dir/main.cpp.obj: /home/user/xbox-browser/Web360/main.cpp
 CMakeFiles/xbrowser.dir/main.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/xbrowser.dir/main.cpp.obj"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/main.cpp.obj -MF CMakeFiles/xbrowser.dir/main.cpp.obj.d -o CMakeFiles/xbrowser.dir/main.cpp.obj -c /home/user/xbox-browser/phase3_browser/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/xbrowser.dir/main.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/main.cpp.obj -MF CMakeFiles/xbrowser.dir/main.cpp.obj.d -o CMakeFiles/xbrowser.dir/main.cpp.obj -c /home/user/xbox-browser/Web360/main.cpp
 
 CMakeFiles/xbrowser.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/main.cpp.i"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/phase3_browser/main.cpp > CMakeFiles/xbrowser.dir/main.cpp.i
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/main.cpp > CMakeFiles/xbrowser.dir/main.cpp.i
 
 CMakeFiles/xbrowser.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/main.cpp.s"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/phase3_browser/main.cpp -o CMakeFiles/xbrowser.dir/main.cpp.s
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/main.cpp -o CMakeFiles/xbrowser.dir/main.cpp.s
 
 CMakeFiles/xbrowser.dir/http.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
-CMakeFiles/xbrowser.dir/http.cpp.obj: /home/user/xbox-browser/phase3_browser/http.cpp
+CMakeFiles/xbrowser.dir/http.cpp.obj: /home/user/xbox-browser/Web360/http.cpp
 CMakeFiles/xbrowser.dir/http.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/xbrowser.dir/http.cpp.obj"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/http.cpp.obj -MF CMakeFiles/xbrowser.dir/http.cpp.obj.d -o CMakeFiles/xbrowser.dir/http.cpp.obj -c /home/user/xbox-browser/phase3_browser/http.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/xbrowser.dir/http.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/http.cpp.obj -MF CMakeFiles/xbrowser.dir/http.cpp.obj.d -o CMakeFiles/xbrowser.dir/http.cpp.obj -c /home/user/xbox-browser/Web360/http.cpp
 
 CMakeFiles/xbrowser.dir/http.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/http.cpp.i"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/phase3_browser/http.cpp > CMakeFiles/xbrowser.dir/http.cpp.i
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/http.cpp > CMakeFiles/xbrowser.dir/http.cpp.i
 
 CMakeFiles/xbrowser.dir/http.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/http.cpp.s"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/phase3_browser/http.cpp -o CMakeFiles/xbrowser.dir/http.cpp.s
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/http.cpp -o CMakeFiles/xbrowser.dir/http.cpp.s
 
 CMakeFiles/xbrowser.dir/imgdec.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
-CMakeFiles/xbrowser.dir/imgdec.cpp.obj: /home/user/xbox-browser/phase3_browser/imgdec.cpp
+CMakeFiles/xbrowser.dir/imgdec.cpp.obj: /home/user/xbox-browser/Web360/imgdec.cpp
 CMakeFiles/xbrowser.dir/imgdec.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/xbrowser.dir/imgdec.cpp.obj"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/imgdec.cpp.obj -MF CMakeFiles/xbrowser.dir/imgdec.cpp.obj.d -o CMakeFiles/xbrowser.dir/imgdec.cpp.obj -c /home/user/xbox-browser/phase3_browser/imgdec.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/xbrowser.dir/imgdec.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/imgdec.cpp.obj -MF CMakeFiles/xbrowser.dir/imgdec.cpp.obj.d -o CMakeFiles/xbrowser.dir/imgdec.cpp.obj -c /home/user/xbox-browser/Web360/imgdec.cpp
 
 CMakeFiles/xbrowser.dir/imgdec.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/imgdec.cpp.i"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/phase3_browser/imgdec.cpp > CMakeFiles/xbrowser.dir/imgdec.cpp.i
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/imgdec.cpp > CMakeFiles/xbrowser.dir/imgdec.cpp.i
 
 CMakeFiles/xbrowser.dir/imgdec.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/imgdec.cpp.s"
-	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/phase3_browser/imgdec.cpp -o CMakeFiles/xbrowser.dir/imgdec.cpp.s
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/imgdec.cpp -o CMakeFiles/xbrowser.dir/imgdec.cpp.s
+
+CMakeFiles/xbrowser.dir/js.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
+CMakeFiles/xbrowser.dir/js.cpp.obj: /home/user/xbox-browser/Web360/js.cpp
+CMakeFiles/xbrowser.dir/js.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/xbrowser.dir/js.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/js.cpp.obj -MF CMakeFiles/xbrowser.dir/js.cpp.obj.d -o CMakeFiles/xbrowser.dir/js.cpp.obj -c /home/user/xbox-browser/Web360/js.cpp
+
+CMakeFiles/xbrowser.dir/js.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/js.cpp.i"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/js.cpp > CMakeFiles/xbrowser.dir/js.cpp.i
+
+CMakeFiles/xbrowser.dir/js.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/js.cpp.s"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/js.cpp -o CMakeFiles/xbrowser.dir/js.cpp.s
+
+CMakeFiles/xbrowser.dir/jsprelude.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
+CMakeFiles/xbrowser.dir/jsprelude.cpp.obj: /home/user/xbox-browser/Web360/jsprelude.cpp
+CMakeFiles/xbrowser.dir/jsprelude.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/xbrowser.dir/jsprelude.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/jsprelude.cpp.obj -MF CMakeFiles/xbrowser.dir/jsprelude.cpp.obj.d -o CMakeFiles/xbrowser.dir/jsprelude.cpp.obj -c /home/user/xbox-browser/Web360/jsprelude.cpp
+
+CMakeFiles/xbrowser.dir/jsprelude.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/jsprelude.cpp.i"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/jsprelude.cpp > CMakeFiles/xbrowser.dir/jsprelude.cpp.i
+
+CMakeFiles/xbrowser.dir/jsprelude.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/jsprelude.cpp.s"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/jsprelude.cpp -o CMakeFiles/xbrowser.dir/jsprelude.cpp.s
+
+CMakeFiles/xbrowser.dir/media.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
+CMakeFiles/xbrowser.dir/media.cpp.obj: /home/user/xbox-browser/Web360/media.cpp
+CMakeFiles/xbrowser.dir/media.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/xbrowser.dir/media.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/media.cpp.obj -MF CMakeFiles/xbrowser.dir/media.cpp.obj.d -o CMakeFiles/xbrowser.dir/media.cpp.obj -c /home/user/xbox-browser/Web360/media.cpp
+
+CMakeFiles/xbrowser.dir/media.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/media.cpp.i"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/media.cpp > CMakeFiles/xbrowser.dir/media.cpp.i
+
+CMakeFiles/xbrowser.dir/media.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/media.cpp.s"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/media.cpp -o CMakeFiles/xbrowser.dir/media.cpp.s
+
+CMakeFiles/xbrowser.dir/settings.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
+CMakeFiles/xbrowser.dir/settings.cpp.obj: /home/user/xbox-browser/Web360/settings.cpp
+CMakeFiles/xbrowser.dir/settings.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/xbrowser.dir/settings.cpp.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/settings.cpp.obj -MF CMakeFiles/xbrowser.dir/settings.cpp.obj.d -o CMakeFiles/xbrowser.dir/settings.cpp.obj -c /home/user/xbox-browser/Web360/settings.cpp
+
+CMakeFiles/xbrowser.dir/settings.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/xbrowser.dir/settings.cpp.i"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/user/xbox-browser/Web360/settings.cpp > CMakeFiles/xbrowser.dir/settings.cpp.i
+
+CMakeFiles/xbrowser.dir/settings.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/xbrowser.dir/settings.cpp.s"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/user/xbox-browser/Web360/settings.cpp -o CMakeFiles/xbrowser.dir/settings.cpp.s
+
+CMakeFiles/xbrowser.dir/xbox_shims.c.obj: CMakeFiles/xbrowser.dir/flags.make
+CMakeFiles/xbrowser.dir/xbox_shims.c.obj: /home/user/xbox-browser/Web360/xbox_shims.c
+CMakeFiles/xbrowser.dir/xbox_shims.c.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building C object CMakeFiles/xbrowser.dir/xbox_shims.c.obj"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/xbox_shims.c.obj -MF CMakeFiles/xbrowser.dir/xbox_shims.c.obj.d -o CMakeFiles/xbrowser.dir/xbox_shims.c.obj -c /home/user/xbox-browser/Web360/xbox_shims.c
+
+CMakeFiles/xbrowser.dir/xbox_shims.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/xbrowser.dir/xbox_shims.c.i"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/user/xbox-browser/Web360/xbox_shims.c > CMakeFiles/xbrowser.dir/xbox_shims.c.i
+
+CMakeFiles/xbrowser.dir/xbox_shims.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/xbrowser.dir/xbox_shims.c.s"
+	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-gcc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/user/xbox-browser/Web360/xbox_shims.c -o CMakeFiles/xbrowser.dir/xbox_shims.c.s
 
 CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj: CMakeFiles/xbrowser.dir/flags.make
 CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj: /home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp
 CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj: CMakeFiles/xbrowser.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj -MF CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj.d -o CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj -c /home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp
 
 CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.i: cmake_force
@@ -133,6 +203,11 @@ xbrowser_OBJECTS = \
 "CMakeFiles/xbrowser.dir/main.cpp.obj" \
 "CMakeFiles/xbrowser.dir/http.cpp.obj" \
 "CMakeFiles/xbrowser.dir/imgdec.cpp.obj" \
+"CMakeFiles/xbrowser.dir/js.cpp.obj" \
+"CMakeFiles/xbrowser.dir/jsprelude.cpp.obj" \
+"CMakeFiles/xbrowser.dir/media.cpp.obj" \
+"CMakeFiles/xbrowser.dir/settings.cpp.obj" \
+"CMakeFiles/xbrowser.dir/xbox_shims.c.obj" \
 "CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj"
 
 # External object files for target xbrowser
@@ -141,11 +216,22 @@ xbrowser_EXTERNAL_OBJECTS =
 xbrowser: CMakeFiles/xbrowser.dir/main.cpp.obj
 xbrowser: CMakeFiles/xbrowser.dir/http.cpp.obj
 xbrowser: CMakeFiles/xbrowser.dir/imgdec.cpp.obj
+xbrowser: CMakeFiles/xbrowser.dir/js.cpp.obj
+xbrowser: CMakeFiles/xbrowser.dir/jsprelude.cpp.obj
+xbrowser: CMakeFiles/xbrowser.dir/media.cpp.obj
+xbrowser: CMakeFiles/xbrowser.dir/settings.cpp.obj
+xbrowser: CMakeFiles/xbrowser.dir/xbox_shims.c.obj
 xbrowser: CMakeFiles/xbrowser.dir/home/user/imgui-xenon/backends/imgui_impl_xsdk.cpp.obj
 xbrowser: CMakeFiles/xbrowser.dir/build.make
 xbrowser: libimgui.a
 xbrowser: /home/user/xbox-browser/litehtml_test/build/liblitehtml_xbox.a
+xbrowser: libquickjs_xbox.a
 xbrowser: mbedtls/library/libmbedtls.a
+xbrowser: /home/user/xbox-browser/ffmpeg-install/lib/libavformat.a
+xbrowser: /home/user/xbox-browser/ffmpeg-install/lib/libavcodec.a
+xbrowser: /home/user/xbox-browser/ffmpeg-install/lib/libswscale.a
+xbrowser: /home/user/xbox-browser/ffmpeg-install/lib/libswresample.a
+xbrowser: /home/user/xbox-browser/ffmpeg-install/lib/libavutil.a
 xbrowser: mbedtls/library/libmbedx509.a
 xbrowser: mbedtls/library/libmbedcrypto.a
 xbrowser: mbedtls/3rdparty/everest/libeverest.a
@@ -153,10 +239,10 @@ xbrowser: mbedtls/3rdparty/p256-m/libp256m.a
 xbrowser: /home/user/xsdk/build/libxsdk.a
 xbrowser: /home/user/xsdk/src/xsdk.ld
 xbrowser: CMakeFiles/xbrowser.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable xbrowser"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable xbrowser"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/xbrowser.dir/link.txt --verbose=$(VERBOSE)
-	sh -c "'/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-objdump' -d '/home/user/xbox-browser/phase3_browser/build/xbrowser' | python3 '/home/user/xsdk/tools/xenia_scan.py'"
-	python3 /home/user/xsdk/tools/elf2xex.py /home/user/xbox-browser/phase3_browser/build/xbrowser /home/user/xbox-browser/phase3_browser/build/xbrowser.xex
+	sh -c "'/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-objdump' -d '/home/user/xbox-browser/Web360/build2/xbrowser' | python3 '/home/user/xsdk/tools/xenia_scan.py'"
+	python3 /home/user/xsdk/tools/elf2xex.py /home/user/xbox-browser/Web360/build2/xbrowser /home/user/xbox-browser/Web360/build2/xbrowser.xex
 
 # Rule to build all files generated by this target.
 CMakeFiles/xbrowser.dir/build: xbrowser
@@ -167,6 +253,6 @@ CMakeFiles/xbrowser.dir/clean:
 .PHONY : CMakeFiles/xbrowser.dir/clean
 
 CMakeFiles/xbrowser.dir/depend:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/phase3_browser /home/user/xbox-browser/phase3_browser /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build/CMakeFiles/xbrowser.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/Web360 /home/user/xbox-browser/Web360 /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2/CMakeFiles/xbrowser.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/xbrowser.dir/depend
 

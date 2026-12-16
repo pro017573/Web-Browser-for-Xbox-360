@@ -1,0 +1,138 @@
+[  4%] Built target p256m
+[  4%] Built target everest
+[  7%] Built target quickjs_xbox
+[ 12%] Built target imgui
+[ 71%] Built target mbedcrypto
+[ 79%] Built target mbedx509
+[ 92%] Built target mbedtls
+[ 93%] Building CXX object CMakeFiles/xbrowser.dir/main.cpp.obj
+[ 93%] Building CXX object CMakeFiles/xbrowser.dir/settings.cpp.obj
+/home/user/xbox-browser/Web360/settings.cpp: In function 'void settings_update(const PadState&, double)':
+/home/user/xbox-browser/Web360/settings.cpp:1320:46: warning: comparison of constant '0' with boolean expression is always false [-Wbool-compare]
+ 1320 |     case K_TZ: if (change) { S.tz += (change < 0 ? -1 : 1); if (S.tz > 14) S.tz = -12; if (S.tz < -12) S.tz = 14; S.dirty = true; } break;
+      |                                       ~~~~~~~^~~
+/home/user/xbox-browser/Web360/settings.cpp:1321:55: warning: comparison of constant '0' with boolean expression is always false [-Wbool-compare]
+ 1321 |     case K_UIALPHA: if (change) { S.ualpha += (change < 0 ? 10 : -10); if (S.ualpha < 50) S.ualpha = 100; if (S.ualpha > 100) S.ualpha = 50; S.dirty = true; } break;
+      |                                                ~~~~~~~^~~
+/home/user/xbox-browser/Web360/settings.cpp: In function 'bool {anonymous}::parse_file(const char*)':
+/home/user/xbox-browser/Web360/settings.cpp:475:38: warning: '%s' directive output may be truncated writing up to 388 bytes into a region of size 200 [-Wformat-truncation=]
+  475 |             snprintf(hc, sizeof hc, "%s", line + 11);
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/user/xbox-browser/Web360/settings.cpp:475:21: note: 'snprintf' output between 1 and 389 bytes into a destination of size 200
+  475 |             snprintf(hc, sizeof hc, "%s", line + 11);
+      |             ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 94%] Linking CXX executable xbrowser
+xenia_scan: _ZL19nsvg__parseGradientP10NSVGparserPPKca: 822594bc rldic r9,r9,51,61
+xenia_scan: _ZL19nsvg__parseGradientP10NSVGparserPPKca: 82259798 rldic r10,r10,19,29
+xenia_scan: _Z12decode_imageRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE: 8226fca0 mcrf cr1,cr0
+xenia_scan: _Z12decode_imageRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE: 8226fd1c mcrf cr1,cr0
+xenia_scan: _ZN5ImGui36ErrorRecoveryTryToRecoverWindowStateEPK23ImGuiErrorRecoveryState: 822c5794 mcrf cr1,cr0
+xenia_scan: _Z34ImFontAtlasTextureBlockQueueUploadP11ImFontAtlasP13ImTextureDataiiii: 822fd928 rldic r11,r6,32,16
+xenia_scan: _Z34ImFontAtlasTextureBlockQueueUploadP11ImFontAtlasP13ImTextureDataiiii: 822fd944 rldic r11,r7,16,32
+xenia_scan: _Z24ImTextureDataQueueUploadP13ImTextureDataiiii: 822fdbe0 rldic r8,r5,32,16
+xenia_scan: _Z24ImTextureDataQueueUploadP13ImTextureDataiiii: 822fdbfc rldic r8,r6,16,32
+xenia_scan: _Z34ImFontAtlasBakedSetFontGlyphBitmapP11ImFontAtlasP11ImFontBakedP12ImFontConfigP11ImFontGlyphP13ImTextureRectPKh15ImTextureFormati: 82302340 rldic r6,r3,32,16
+xenia_scan: _Z34ImFontAtlasBakedSetFontGlyphBitmapP11ImFontAtlasP11ImFontBakedP12ImFontConfigP11ImFontGlyphP13ImTextureRectPKh15ImTextureFormati: 82302350 rldic r5,r5,16,32
+xenia_scan: _Z22ImFontAtlasPackAddRectP11ImFontAtlasiiP20ImFontAtlasRectEntry: 82305cc4 rldic r8,r30,16,32
+xenia_scan: _Z22ImFontAtlasPackAddRectP11ImFontAtlasiiP20ImFontAtlasRectEntry: 82305d00 rldic r21,r21,32,16
+xenia_scan: _Z32ImParseFormatSanitizeForScanningPKcPcj: 82335d14 rldic r11,r11,35,6
+xenia_scan: _ZN8litehtml16render_item_flex15_render_contentENS_13pixel_float_tES1_bRKNS_24containing_block_contextEPNS_18formatting_contextE: 823d99ec mcrf cr1,cr0
+xenia_scan: _ZN8litehtml16render_item_flex15_render_contentENS_13pixel_float_tES1_bRKNS_24containing_block_contextEPNS_18formatting_contextE: 823d9fa8 mcrf cr1,cr0
+xenia_scan: set_date_fields: 824dc228 mcrf cr1,cr0
+xenia_scan: JS_ComputeMemoryUsage: 824eb5d4 rldic r12,r9,3,32
+xenia_scan: JS_ComputeMemoryUsage: 824eb63c rldic r9,r9,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824eb674 rldic r9,r9,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824eb6e0 rldic r9,r9,4,32
+xenia_scan: JS_ComputeMemoryUsage: 824eb8cc rldic r9,r9,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824eba68 rldic r24,r9,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824ebad4 rldic r9,r9,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824ebb10 rldic r22,r22,2,32
+xenia_scan: JS_ComputeMemoryUsage: 824ebcc8 rldic r11,r11,3,32
+xenia_scan: JS_ComputeMemoryUsage: 824ebf5c rldic r0,r9,3,32
+xenia_scan: JS_ComputeMemoryUsage: 824ec03c rldic r3,r9,2,46
+xenia_scan: JS_ComputeMemoryUsage: 824ec210 rldic r9,r9,3,52
+xenia_scan: JS_ComputeMemoryUsage: 824ec284 rldic r9,r9,3,32
+xenia_scan: JS_CallInternal: 824f6194 rldic r9,r9,33,13
+xenia_scan: js_alloc_string: 8250a404 rldic r10,r10,32,31
+xenia_scan: js_sub_string: 82513d98 rldic r11,r7,32,31
+xenia_scan: JS_AtomIsNumericIndex1: 8252b42c rldic r9,r9,33,13
+xenia_scan: js_binary_arith_slow: 8252d458 rldic r9,r9,33,13
+xenia_scan: js_math_imul: 82531cfc rldic r3,r29,31,32
+xenia_scan: js_bigint_asUintN: 8254a15c rldic r8,r8,5,27
+xenia_scan: js_unary_arith_slow: 8254aa54 rldic r9,r9,33,13
+xenia_scan: js_math_sumPrecise: 8256ed64 rldic r28,r28,33,13
+xenia_scan: js_parse_function_decl2.constprop.0: 825849bc rldic r10,r10,34,22
+xenia_scan: js_parse_function_decl2.constprop.0: 825849cc rldic r7,r28,25,7
+xenia_scan: js_parse_function_decl2.constprop.0: 82584ac8 rldic r7,r28,25,7
+xenia_scan: __JS_EvalInternal: 82597d14 rldic r10,r27,56,7
+xenia_scan: __JS_EvalInternal: 825984e4 rldic r6,r6,17,31
+xenia_scan: js_json_rawJSON: 825a34a0 rldic r8,r8,34,6
+xenia_scan: js_json_rawJSON: 825a3560 rldic r8,r8,34,6
+xenia_scan: js_json_rawJSON: 825a35a8 rldic r10,r10,34,6
+xenia_scan: js_json_rawJSON: 825a3608 rldic r10,r10,34,6
+xenia_scan: js_json_rawJSON: 825a364c rldic r10,r10,34,6
+xenia_scan: mbedtls_ssl_read_record: 825e1d28 mcrf cr1,cr0
+xenia_scan: update_initial_timestamps: 825febe4 rldic r10,r10,48,63
+xenia_scan: av_read_frame: 82601508 rldic r10,r10,48,63
+xenia_scan: av_read_frame: 8260152c rldic r10,r10,48,63
+xenia_scan: ff_rfps_add_frame: 826015fc rldic r9,r9,48,63
+xenia_scan: ff_add_index_entry: 82607e24 rldic r10,r10,48,63
+xenia_scan: matroska_read_header: 82617b18 rldic r10,r10,1,47
+xenia_scan: mov_read_ddts: 826260b8 rldic r4,r31,2,61
+xenia_scan: mov_build_index: 826292b8 rldic r9,r27,32,2
+xenia_scan: ogm_dshow_header: 82635364 rldic r10,r10,3,32
+xenia_scan: ogm_header: 82635704 rldic r8,r8,3,32
+xenia_scan: ff_get_wav_header: 826382f4 rldic r25,r3,3,29
+xenia_scan: ff_get_wav_header: 82638344 rldic r25,r3,3,29
+xenia_scan: vorbis_decode_frame: 8265a3bc rldic r8,r12,1,31
+xenia_scan: fill_decode_caches: 82680f64 mcrf cr1,cr0
+xenia_scan: h264_parse: 82690f18 rldic r5,r5,1,32
+xenia_scan: h264_slice_header_init: 826980e0 rldic r5,r5,1,32
+xenia_scan: fill_decode_caches: 826f22d4 mcrf cr1,cr0
+xenia_scan: findRgbConvFn: 82745298 rldic r7,r7,52,59
+xenia_scan: findRgbConvFn: 82745404 rldic r7,r7,52,59
+xenia_scan: findRgbConvFn: 82745580 rldic r7,r7,52,59
+xenia_scan: findRgbConvFn: 827456b0 rldic r10,r10,52,59
+xenia_scan: av_encryption_info_get_side_data: 8275fbfc rldic r10,r3,3,29
+xenia_scan: av_image_check_size2: 82765e18 rldic r3,r31,3,29
+xenia_scan: mbedtls_gcm_starts: 827c256c rldic r10,r28,3,29
+xenia_scan: _ZNK10__cxxabiv121__vmi_class_type_info20__do_find_public_srcEiPKvPKNS_17__class_type_infoES2_: 82802454 mcrf cr1,cr0
+xenia_scan: _ZNKSt7__cxx119money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE9_M_insertILb1EEES4_S4_RSt8ios_basewRKNS_12basic_stringIwS3_SaIwEEE: 82828f68 rldic r9,r31,24,32
+xenia_scan: _ZNKSt7__cxx119money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE9_M_insertILb0EEES4_S4_RSt8ios_basewRKNS_12basic_stringIwS3_SaIwEEE: 82829820 rldic r9,r31,24,32
+xenia_scan: _ZNKSt8time_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecPK2tmcc: 8283544c rldic r3,r30,24,32
+xenia_scan: _ZNKSt9money_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE9_M_insertILb1EEES3_S3_RSt8ios_basecRKSs: 8283bf5c rldic r9,r31,24,32
+xenia_scan: _ZNKSt9money_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE9_M_insertILb0EEES3_S3_RSt8ios_basecRKSs: 8283c5fc rldic r9,r31,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE15_M_insert_floatIdEES3_S3_RSt8ios_baseccT_: 8283d264 rldic r3,r29,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE15_M_insert_floatIeEES3_S3_RSt8ios_baseccT_: 8283d724 rldic r3,r29,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE13_M_insert_intIlEES3_S3_RSt8ios_basecT_: 8283dbd4 rldic r3,r28,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecb: 8283df24 rldic r9,r25,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE6do_putES3_RSt8ios_basecb: 8283dfd4 rldic r9,r25,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE13_M_insert_intImEES3_S3_RSt8ios_basecT_: 8283e204 rldic r3,r28,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE13_M_insert_intIxEES3_S3_RSt8ios_basecT_: 8283e604 rldic r3,r28,24,32
+xenia_scan: _ZNKSt7num_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE13_M_insert_intIyEES3_S3_RSt8ios_basecT_: 8283e93c rldic r3,r28,24,32
+xenia_scan: _ZNKSt8time_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewPK2tmcc: 82869258 rldic r9,r29,24,32
+xenia_scan: _ZNKSt9money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE9_M_insertILb1EEES3_S3_RSt8ios_basewRKSbIwS2_SaIwEE: 8286f5c0 rldic r9,r31,24,32
+xenia_scan: _ZNKSt9money_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE9_M_insertILb0EEES3_S3_RSt8ios_basewRKSbIwS2_SaIwEE: 8286fdc8 rldic r9,r31,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE15_M_insert_floatIdEES3_S3_RSt8ios_basewcT_: 8287085c rldic r3,r26,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE15_M_insert_floatIeEES3_S3_RSt8ios_basewcT_: 82870c84 rldic r3,r26,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE13_M_insert_intIlEES3_S3_RSt8ios_basewT_: 828710d8 rldic r3,r28,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE6do_putES3_RSt8ios_basewb: 82871488 rldic r9,r25,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE13_M_insert_intImEES3_S3_RSt8ios_basewT_: 8287169c rldic r3,r27,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE13_M_insert_intIxEES3_S3_RSt8ios_basewT_: 82871ac0 rldic r3,r28,24,32
+xenia_scan: _ZNKSt7num_putIwSt19ostreambuf_iteratorIwSt11char_traitsIwEEE13_M_insert_intIyEES3_S3_RSt8ios_basewT_: 82871e04 rldic r3,r27,24,32
+xenia_scan: has_return_type: 8288591c rldic r10,r10,51,58
+xenia_scan: d_source_name: 82885be0 rldic r6,r6,59,53
+xenia_scan: d_encoding: 8288975c rldic r7,r7,51,58
+xenia_scan: d_encoding: 828897a0 rldic r7,r7,51,58
+xenia_scan: d_print_comp_inner: 8288c8c8 rldic r8,r8,51,58
+xenia_scan: d_print_comp_inner: 8288e6d4 rldic r6,r6,51,58
+xenia_scan: d_print_mod_list.part.0: 82890750 rldic r10,r10,51,58
+xenia_scan: d_print_mod_list.part.0: 828908e0 rldic r8,r8,51,58
+xenia_scan: d_demangle_callback.constprop.0: 82891090 rldic r9,r9,59,53
+xenia_scan: _ZNKSt7__cxx119money_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE9_M_insertILb1EEES4_S4_RSt8ios_basecRKNS_12basic_stringIcS3_SaIcEEE: 828aa500 rldic r9,r31,24,32
+xenia_scan: _ZNKSt7__cxx119money_putIcSt19ostreambuf_iteratorIcSt11char_traitsIcEEE9_M_insertILb0EEES4_S4_RSt8ios_basecRKNS_12basic_stringIcS3_SaIcEEE: 828aad60 rldic r9,r31,24,32
+xenia_scan: plan_values: 828d1344 rldic r9,r4,24,8
+xenia_scan: plan_values: 828d1354 rldic r10,r3,24,8
+xenia_scan: _dtoa_r: 828eca48 rldic r10,r9,32,1
+xenia_scan: 112 instructions Xenia skips; Xenia results through these functions are unreliable
+[100%] Built target xbrowser

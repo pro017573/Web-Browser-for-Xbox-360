@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,14 +132,14 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles /home/user/xbox-browser/phase3_browser/build/mbedtls//CMakeFiles/progress.marks
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles /home/user/xbox-browser/Web360/build2/mbedtls//CMakeFiles/progress.marks
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
 clean:
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/clean
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/clean
 .PHONY : clean
 
 # The main clean target
@@ -148,22 +148,22 @@ clean/fast: clean
 
 # Prepare targets for installation.
 preinstall: all
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/preinstall
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/preinstall
 .PHONY : preinstall
 
 # Prepare targets for installation.
 preinstall/fast:
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/preinstall
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/preinstall
 .PHONY : preinstall/fast
 
 # clear depends
 depend:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
 # Convenience name for target.
 mbedtls/CMakeFiles/apidoc.dir/rule:
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/CMakeFiles/apidoc.dir/rule
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/CMakeFiles/apidoc.dir/rule
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/rule
 
 # Convenience name for target.
@@ -172,7 +172,7 @@ apidoc: mbedtls/CMakeFiles/apidoc.dir/rule
 
 # fast build rule for target.
 apidoc/fast:
-	cd /home/user/xbox-browser/phase3_browser/build && $(MAKE) $(MAKESILENT) -f mbedtls/CMakeFiles/apidoc.dir/build.make mbedtls/CMakeFiles/apidoc.dir/build
+	cd /home/user/xbox-browser/Web360/build2 && $(MAKE) $(MAKESILENT) -f mbedtls/CMakeFiles/apidoc.dir/build.make mbedtls/CMakeFiles/apidoc.dir/build
 .PHONY : apidoc/fast
 
 # Help Target
@@ -199,6 +199,6 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

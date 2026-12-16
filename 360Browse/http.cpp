@@ -32,10 +32,18 @@ namespace {
 
 constexpr size_t kMaxResponseBytes = 4u * 1024u * 1024u;
 constexpr int kMaxRedirects = 5;
-constexpr int kTimeoutSeconds = 10;
+int g_timeout_seconds = 10;
+#define kTimeoutSeconds g_timeout_seconds
 constexpr int kAddressTries = 100;
 constexpr long kAddressPollMs = 100;
 constexpr const char *kCaBundle = "cacert.pem"; // beside the .xex
+std::mutex g_ua_mutex;
+std::string g_ua_value = "Mozilla/5.0 (compatible; XboxBrowser/0.1; Xbox 360)";
+std::string current_ua()
+{
+    std::lock_guard<std::mutex> lock(g_ua_mutex);
+    return g_ua_value;
+}
 
 std::string num(long value)
 {
@@ -511,6 +519,8 @@ private:
         if (!tls_init(error))
             return false;
         tls_ = true;
+        mbedtls_ssl_conf_read_timeout(&tls().conf, static_cast<uint32_t>(kTimeoutSeconds) * 1000u);
+        mbedtls_ssl_conf_read_timeout(&tls().conf_lenient, static_cast<uint32_t>(kTimeoutSeconds) * 1000u);
         int ret = mbedtls_net_connect(&net_, url.host.c_str(), url.port.c_str(), MBEDTLS_NET_PROTO_TCP);
         if (ret != 0) {
             if (ret == MBEDTLS_ERR_NET_UNKNOWN_HOST)
@@ -566,6 +576,9 @@ private:
 };
 
 // One request and response, no redirects. raw gets everything the server sent.
+// 0 = no limit. Set by http_get_limited around one request; the worker thread runs requests one at a time.
+size_t g_body_limit = 0;
+
 bool request_once(const ParsedUrl &url, std::string &raw, std::string &error)
 {
     if (!network_ready(error))
@@ -584,7 +597,7 @@ bool request_once(const ParsedUrl &url, std::string &raw, std::string &error)
         host_header += ":" + url.port;
     const std::string request = "GET " + url.path + " HTTP/1.1\r\n"
                                 "Host: " + host_header + "\r\n"
-                                "User-Agent: Mozilla/5.0 (compatible; XboxBrowser/0.1; Xbox 360)\r\n"
+                                "User-Agent: " + current_ua() + "\r\n"
                                 "Accept: text/html,*/*;q=0.8\r\n"
                                 "Accept-Encoding: identity\r\n"
                                 "Connection: close\r\n\r\n";
@@ -605,6 +618,20 @@ bool request_once(const ParsedUrl &url, std::string &raw, std::string &error)
         if (got == 0)
             break;
         raw.append(buffer, static_cast<size_t>(got));
+        if (g_body_limit != 0) {
+            const size_t he = raw.find("\r\n\r\n");
+            if (he != std::string::npos) {
+                const Headers lim = parse_headers(raw.substr(0, he));
+                const bool big_len = lim.content_length > static_cast<long long>(g_body_limit);
+                const bool big_run = raw.size() - (he + 4) > g_body_limit;
+                if (big_len || big_run) {
+                    error = "The file is too large to load (over " + num(static_cast<long>(g_body_limit / 1024)) +
+                            " KB).";
+                    xsdk_log_write("http: download stopped early, over %u KB", static_cast<unsigned>(g_body_limit / 1024));
+                    return false;
+                }
+            }
+        }
     }
     if (raw.empty()) {
         error = "The server sent nothing back.";
@@ -694,4 +721,289 @@ void http_forget_insecure_hosts()
 {
     std::lock_guard<std::mutex> lock(g_accept_mutex);
     g_accepted_hosts.clear();
+}
+
+// ---------------------------------------------------------------- streaming reader (for video)
+#include <cstdlib>
+#include <memory>
+
+struct HttpStream {
+    std::unique_ptr<Connection> conn;
+    std::string pending;
+    size_t ppos = 0;
+    bool chunked = false;
+    long long chunk_left = 0;
+    long long remaining = -1;
+    bool done = false;
+
+    int raw(char *buf, int n)
+    {
+        if (ppos < pending.size()) {
+            size_t k = pending.size() - ppos;
+            if (k > static_cast<size_t>(n))
+                k = static_cast<size_t>(n);
+            memcpy(buf, pending.data() + ppos, k);
+            ppos += k;
+            return static_cast<int>(k);
+        }
+        return conn->receive(buf, static_cast<size_t>(n));
+    }
+    bool line(std::string &out)
+    {
+        out.clear();
+        char c;
+        for (;;) {
+            const int g = raw(&c, 1);
+            if (g <= 0)
+                return false;
+            if (c == '\n')
+                return true;
+            if (c != '\r')
+                out += c;
+            if (out.size() > 64)
+                return false;
+        }
+    }
+};
+
+HttpStream *http_stream_open(const std::string &start_url, std::string &error, std::string *content_type)
+{
+    std::string url = start_url;
+    for (int hop = 0; hop <= kMaxRedirects; hop++) {
+        const ParsedUrl parsed = parse_url(url);
+        if (!parsed.ok) {
+            error = "That does not look like a web address: " + url;
+            return nullptr;
+        }
+        if (!network_ready(error))
+            return nullptr;
+        std::unique_ptr<Connection> conn(new Connection());
+        if (!conn->open(parsed, error))
+            return nullptr;
+
+        const std::string default_port = parsed.https ? "443" : "80";
+        std::string host_header = parsed.host;
+        if (parsed.port != default_port)
+            host_header += ":" + parsed.port;
+        const std::string request = "GET " + parsed.path + " HTTP/1.1\r\n"
+                                    "Host: " + host_header + "\r\n"
+                                    "User-Agent: " + current_ua() + "\r\n"
+                                    "Accept: */*\r\n"
+                                    "Accept-Encoding: identity\r\n"
+                                    "Connection: close\r\n\r\n";
+        if (!conn->send_all(request, error))
+            return nullptr;
+
+        std::string raw;
+        char buf[2048];
+        size_t head_end = std::string::npos;
+        while (head_end == std::string::npos && raw.size() < 16384) {
+            const int got = conn->receive(buf, sizeof buf);
+            if (got <= 0) {
+                error = "The server closed the connection before sending headers.";
+                return nullptr;
+            }
+            raw.append(buf, static_cast<size_t>(got));
+            head_end = raw.find("\r\n\r\n");
+        }
+        if (head_end == std::string::npos) {
+            error = "The server's reply was not valid HTTP.";
+            return nullptr;
+        }
+        const Headers headers = parse_headers(raw.substr(0, head_end));
+        const int status = headers.status;
+        const bool is_redirect = status == 301 || status == 302 || status == 303 || status == 307 || status == 308;
+        if (is_redirect && !headers.location.empty()) {
+            url = resolve_location(parsed, headers.location);
+            xsdk_log_write("http-stream: redirect to %s", url.c_str());
+            continue;
+        }
+        if (status != 200 && status != 206) {
+            error = "The server answered with status " + num(status) + ".";
+            return nullptr;
+        }
+        if (!headers.content_encoding.empty() && headers.content_encoding != "identity") {
+            error = "The video is compressed (" + headers.content_encoding + "), which is not supported.";
+            return nullptr;
+        }
+        HttpStream *s = new HttpStream();
+        s->conn = std::move(conn);
+        s->pending = raw.substr(head_end + 4);
+        s->chunked = headers.transfer_encoding.find("chunked") != std::string::npos;
+        s->remaining = s->chunked ? -1 : headers.content_length;
+        if (content_type)
+            *content_type = headers.content_type;
+        xsdk_log_write("http-stream: open %s status %d type %s", url.c_str(), status, headers.content_type.c_str());
+        return s;
+    }
+    error = "Too many redirects.";
+    return nullptr;
+}
+
+int http_stream_read(HttpStream *s, uint8_t *out, int n)
+{
+    if (s == nullptr || s->done)
+        return 0;
+    char *buf = reinterpret_cast<char *>(out);
+    if (s->chunked) {
+        if (s->chunk_left == 0) {
+            std::string l;
+            if (!s->line(l)) {
+                s->done = true;
+                return -1;
+            }
+            const long v = strtol(l.c_str(), nullptr, 16);
+            if (v <= 0) {
+                s->done = true;
+                return 0;
+            }
+            s->chunk_left = v;
+        }
+        if (n > s->chunk_left)
+            n = static_cast<int>(s->chunk_left);
+        const int g = s->raw(buf, n);
+        if (g <= 0) {
+            s->done = true;
+            return -1;
+        }
+        s->chunk_left -= g;
+        if (s->chunk_left == 0) {
+            std::string l;
+            s->line(l);
+        }
+        return g;
+    }
+    if (s->remaining >= 0) {
+        if (s->remaining == 0) {
+            s->done = true;
+            return 0;
+        }
+        if (n > s->remaining)
+            n = static_cast<int>(s->remaining);
+    }
+    const int g = s->raw(buf, n);
+    if (g <= 0) {
+        s->done = true;
+        if (g == 0 && s->remaining > 0)
+            return -1;
+        return g < 0 ? -1 : 0;
+    }
+    if (s->remaining >= 0)
+        s->remaining -= g;
+    return g;
+}
+
+void http_stream_close(HttpStream *s) { delete s; }
+
+// ---------------------------------------------------------------- streaming reader that can start at any byte
+HttpStream *http_stream_open_at(const std::string &start_url, long long offset, std::string &error,
+                                long long *total, std::string *final_url)
+{
+    std::string url = start_url;
+    for (int hop = 0; hop <= kMaxRedirects; hop++) {
+        const ParsedUrl parsed = parse_url(url);
+        if (!parsed.ok) {
+            error = "That does not look like a web address: " + url;
+            return nullptr;
+        }
+        if (!network_ready(error))
+            return nullptr;
+        std::unique_ptr<Connection> conn(new Connection());
+        if (!conn->open(parsed, error))
+            return nullptr;
+
+        const std::string default_port = parsed.https ? "443" : "80";
+        std::string host_header = parsed.host;
+        if (parsed.port != default_port)
+            host_header += ":" + parsed.port;
+        std::string request = "GET " + parsed.path + " HTTP/1.1\r\n"
+                              "Host: " + host_header + "\r\n"
+                              "User-Agent: " + current_ua() + "\r\n"
+                              "Accept: */*\r\n"
+                              "Accept-Encoding: identity\r\n";
+        if (offset > 0)
+            request += "Range: bytes=" + std::to_string(offset) + "-\r\n";
+        request += "Connection: close\r\n\r\n";
+        if (!conn->send_all(request, error))
+            return nullptr;
+
+        std::string raw;
+        char buf[2048];
+        size_t head_end = std::string::npos;
+        while (head_end == std::string::npos && raw.size() < 16384) {
+            const int got = conn->receive(buf, sizeof buf);
+            if (got <= 0) {
+                error = "The server closed the connection before sending headers.";
+                return nullptr;
+            }
+            raw.append(buf, static_cast<size_t>(got));
+            head_end = raw.find("\r\n\r\n");
+        }
+        if (head_end == std::string::npos) {
+            error = "The server's reply was not valid HTTP.";
+            return nullptr;
+        }
+        const std::string head = raw.substr(0, head_end);
+        const Headers headers = parse_headers(head);
+        const int status = headers.status;
+        const bool is_redirect = status == 301 || status == 302 || status == 303 || status == 307 || status == 308;
+        if (is_redirect && !headers.location.empty()) {
+            url = resolve_location(parsed, headers.location);
+            continue;
+        }
+        if (status != 200 && status != 206) {
+            error = "The server answered with status " + num(status) + ".";
+            return nullptr;
+        }
+        if (offset > 0 && status != 206) {
+            error = "This server does not allow jumping around in the video.";
+            return nullptr;
+        }
+        long long whole = -1;
+        if (status == 206) {
+            const std::string low = lower(head);
+            const size_t cr = low.find("content-range:");
+            if (cr != std::string::npos) {
+                const size_t slash = low.find('/', cr);
+                if (slash != std::string::npos)
+                    whole = atoll(low.c_str() + slash + 1);
+            }
+        } else {
+            whole = headers.content_length;
+        }
+        if (total && whole > 0)
+            *total = whole;
+        if (final_url)
+            *final_url = url;
+        HttpStream *s = new HttpStream();
+        s->conn = std::move(conn);
+        s->pending = raw.substr(head_end + 4);
+        s->chunked = headers.transfer_encoding.find("chunked") != std::string::npos;
+        s->remaining = s->chunked ? -1 : headers.content_length;
+        xsdk_log_write("http-stream: open at %lld of %lld, status %d", offset, whole, status);
+        return s;
+    }
+    error = "Too many redirects.";
+    return nullptr;
+}
+
+// Like http_get, but gives up (and closes the connection) once the body is known to exceed max_body_bytes.
+HttpResult http_get_limited(const std::string &url, size_t max_body_bytes)
+{
+    g_body_limit = max_body_bytes;
+    HttpResult r = http_get(url);
+    g_body_limit = 0;
+    return r;
+}
+
+void http_set_user_agent(const std::string &ua)
+{
+    std::lock_guard<std::mutex> lock(g_ua_mutex);
+    g_ua_value = ua;
+}
+
+void http_set_timeout_seconds(int seconds)
+{
+    if (seconds >= 3 && seconds <= 120)
+        g_timeout_seconds = seconds;
 }

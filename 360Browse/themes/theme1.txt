@@ -1,0 +1,5 @@
+# Xbox browser theme
+accent=8B8B8B
+background=08140E
+toolbar=123322
+text=FFFFFF

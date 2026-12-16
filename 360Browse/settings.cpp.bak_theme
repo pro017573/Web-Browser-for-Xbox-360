@@ -1,0 +1,371 @@
+// Settings overlay: color wheel, sliders, theme presets, rainbow mode, saved to a small text file.
+#include "settings.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+
+#include "xsdk/log.h"
+
+namespace {
+
+constexpr uint32_t B_UP = 0x0001, B_DOWN = 0x0002, B_LEFT = 0x0004, B_RIGHT = 0x0008, B_START = 0x0010,
+                   B_LB = 0x0100, B_RB = 0x0200, B_A = 0x1000, B_B = 0x2000, B_X = 0x4000;
+const char *kPath = "game:\\settings.cfg";
+const float kPi = 3.14159265f;
+
+struct Preset {
+    const char *name;
+    uint32_t accent, bg, toolbar, text; // 0xRRGGBB
+};
+const Preset kPresets[] = {
+    {"Xbox 360 Green", 0x7CC600, 0x101410, 0x1E2A14, 0xFFFFFF},
+    {"Midnight Blue", 0x3A6BFF, 0x0A1020, 0x14213F, 0xE8EEFF},
+    {"Ocean Blue", 0x00A8FF, 0x08202E, 0x0E3A55, 0xFFFFFF},
+    {"Crimson Red", 0xDC143C, 0x1A0A0E, 0x3A1019, 0xFFFFFF},
+    {"Deep Purple", 0x7B3FE4, 0x120B22, 0x2A1A4D, 0xFFFFFF},
+    {"Sunset Orange", 0xFF7A18, 0x1E1008, 0x41230F, 0xFFFFFF},
+    {"Golden Yellow", 0xFFC400, 0x1C1704, 0x3D3208, 0xFFFFFF},
+    {"Forest Green", 0x2E8B57, 0x08140E, 0x123322, 0xFFFFFF},
+    {"Pure Black", 0xFFFFFF, 0x000000, 0x101010, 0xFFFFFF},
+    {"Arctic White", 0x0078D7, 0xF2F5F8, 0xDCE3EA, 0x101820},
+    {"Vaporwave", 0xFF71CE, 0x1A0B2E, 0x3B1C63, 0x01CDFE},
+    {"Cyberpunk", 0xFCEE0A, 0x0B0B14, 0x1D1D33, 0x00F0FF},
+    {"Synthwave", 0xF72585, 0x10002B, 0x3C096C, 0xE0AAFF},
+    {"Monochrome", 0xBBBBBB, 0x121212, 0x242424, 0xEEEEEE},
+};
+constexpr int kPresetCount = sizeof kPresets / sizeof kPresets[0];
+
+ImU32 rgb(uint32_t c, int a = 255) { return IM_COL32((c >> 16) & 255, (c >> 8) & 255, c & 255, a); }
+
+struct State {
+    bool open = false, dirty = false, rainbow = false;
+    int page = 0, focus = 0, preset = 0, preset_cursor = 0;
+    float hue = 0.25f, sat = 1.0f, val = 0.78f;
+    float rainbow_speed = 0.05f;
+    uint32_t bg = 0x101410, toolbar = 0x1E2A14, text = 0xFFFFFF;
+    uint32_t prev = 0;
+    double hold = 0;
+    Theme theme{};
+} S;
+
+void hsv(float h, float s, float v, float &r, float &g, float &b) { ImGui::ColorConvertHSVtoRGB(h, s, v, r, g, b); }
+uint32_t accent_rgb()
+{
+    float r, g, b;
+    hsv(S.hue, S.sat, S.val, r, g, b);
+    return (uint32_t(r * 255 + 0.5f) << 16) | (uint32_t(g * 255 + 0.5f) << 8) | uint32_t(b * 255 + 0.5f);
+}
+void set_from_rgb(uint32_t c)
+{
+    ImGui::ColorConvertRGBtoHSV(((c >> 16) & 255) / 255.0f, ((c >> 8) & 255) / 255.0f, (c & 255) / 255.0f, S.hue,
+                                S.sat, S.val);
+}
+void rebuild()
+{
+    S.theme.accent = rgb(accent_rgb());
+    S.theme.background = rgb(S.bg);
+    S.theme.toolbar = rgb(S.toolbar);
+    S.theme.text = rgb(S.text);
+}
+void apply_preset(int i)
+{
+    const Preset &p = kPresets[i];
+    S.preset = i;
+    set_from_rgb(p.accent);
+    S.bg = p.bg;
+    S.toolbar = p.toolbar;
+    S.text = p.text;
+    S.dirty = true;
+    rebuild();
+}
+void color_edited()
+{
+    // The toolbar follows the chosen color, darkened.
+    float r, g, b;
+    hsv(S.hue, S.sat, S.val, r, g, b);
+    S.toolbar = (uint32_t(r * 80) << 16) | (uint32_t(g * 80) << 8) | uint32_t(b * 80);
+    S.preset = -1;
+    S.dirty = true;
+    rebuild();
+}
+
+void save()
+{
+    FILE *f = fopen(kPath, "w");
+    if (!f) {
+        xsdk_log_write("settings: could not save to %s", kPath);
+        return;
+    }
+    fprintf(f, "accent=%06X\nbg=%06X\ntoolbar=%06X\ntext=%06X\nrainbow=%d\nrainbow_speed=%.3f\npreset=%d\n",
+            accent_rgb(), S.bg, S.toolbar, S.text, S.rainbow ? 1 : 0, S.rainbow_speed, S.preset);
+    fclose(f);
+    S.dirty = false;
+    xsdk_log_write("settings: saved");
+}
+
+float clamp01(float v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+} // namespace
+
+bool settings_open() { return S.open; }
+const Theme &theme_current() { return S.theme; }
+
+void settings_load()
+{
+    apply_preset(0);
+    S.dirty = false;
+    FILE *f = fopen(kPath, "r");
+    if (!f) {
+        xsdk_log_write("settings: no saved settings, using defaults");
+        return;
+    }
+    unsigned a = 0, b = 0, t = 0, x = 0;
+    int rb = 0, pr = -1;
+    float sp = 0.05f;
+    char line[96];
+    int ok = 0;
+    while (fgets(line, sizeof line, f)) {
+        if (sscanf(line, "accent=%x", &a) == 1) ok++;
+        else if (sscanf(line, "bg=%x", &b) == 1) ok++;
+        else if (sscanf(line, "toolbar=%x", &t) == 1) ok++;
+        else if (sscanf(line, "text=%x", &x) == 1) ok++;
+        else if (sscanf(line, "rainbow=%d", &rb) == 1) ok++;
+        else if (sscanf(line, "rainbow_speed=%f", &sp) == 1) ok++;
+        else if (sscanf(line, "preset=%d", &pr) == 1) ok++;
+    }
+    fclose(f);
+    if (ok < 4) {
+        xsdk_log_write("settings: file looked damaged, using defaults");
+        return;
+    }
+    set_from_rgb(a & 0xFFFFFF);
+    S.bg = b & 0xFFFFFF;
+    S.toolbar = t & 0xFFFFFF;
+    S.text = x & 0xFFFFFF;
+    S.rainbow = rb != 0;
+    S.rainbow_speed = sp < 0.005f ? 0.005f : (sp > 0.5f ? 0.5f : sp);
+    S.preset = (pr >= 0 && pr < kPresetCount) ? pr : -1;
+    rebuild();
+    xsdk_log_write("settings: loaded");
+}
+
+void settings_toggle()
+{
+    S.open = !S.open;
+    if (!S.open && S.dirty)
+        save();
+    S.focus = 0;
+}
+
+void settings_update(const PadState &pad, double dt)
+{
+    const float fdt = static_cast<float>(dt);
+    if (S.rainbow && !S.open) { // keeps cycling while closed, cheap: one hue step per frame
+        S.hue += S.rainbow_speed * fdt;
+        if (S.hue > 1.0f) S.hue -= 1.0f;
+        rebuild();
+    }
+    const uint32_t pressed = pad.buttons & ~S.prev;
+    S.prev = pad.buttons;
+    if (!S.open)
+        return;
+    if (S.rainbow) {
+        S.hue += S.rainbow_speed * fdt;
+        if (S.hue > 1.0f) S.hue -= 1.0f;
+        rebuild();
+    }
+    if (pressed & (B_B | B_START)) {
+        settings_toggle();
+        return;
+    }
+    if (pressed & B_LB) { S.page = (S.page + 2) % 3; S.focus = 0; }
+    if (pressed & B_RB) { S.page = (S.page + 1) % 3; S.focus = 0; }
+
+    auto dead = [](float v) { return std::fabs(v) < 0.25f ? 0.0f : v; };
+    const float lx = dead(pad.lx), ly = dead(pad.ly), rx = dead(pad.rx);
+
+    if (S.page == 1) { // presets
+        if (pressed & B_UP) S.preset_cursor = (S.preset_cursor + kPresetCount - 1) % kPresetCount;
+        if (pressed & B_DOWN) S.preset_cursor = (S.preset_cursor + 1) % kPresetCount;
+        if (pressed & B_A) apply_preset(S.preset_cursor);
+        return;
+    }
+    if (S.page != 0)
+        return;
+
+    const int items = 5; // wheel, hue, saturation, brightness, rainbow
+    if (pressed & B_UP) S.focus = (S.focus + items - 1) % items;
+    if (pressed & B_DOWN) S.focus = (S.focus + 1) % items;
+    if (pressed & B_X) { apply_preset(0); return; }
+
+    if (S.focus == 0) { // the wheel: left stick moves the dot
+        if (lx != 0 || ly != 0) {
+            float px = std::cos(S.hue * 2 * kPi) * S.sat + lx * fdt * 1.2f;
+            float py = std::sin(S.hue * 2 * kPi) * S.sat + ly * fdt * 1.2f;
+            const float len = std::sqrt(px * px + py * py);
+            if (len > 0.001f) {
+                float a = std::atan2(py, px) / (2 * kPi);
+                if (a < 0) a += 1.0f;
+                S.hue = a;
+                S.sat = len > 1.0f ? 1.0f : len;
+                color_edited();
+            }
+        }
+    } else if (S.focus >= 1 && S.focus <= 3) {
+        float d = lx;
+        if (pad.buttons & B_LEFT) d -= 1.0f;
+        if (pad.buttons & B_RIGHT) d += 1.0f;
+        d = d * 0.4f * fdt + rx * 0.08f * fdt; // right stick = fine adjustment
+        if (d != 0) {
+            if (S.focus == 1) { S.hue += d; S.hue -= std::floor(S.hue); }
+            else if (S.focus == 2) S.sat = clamp01(S.sat + d);
+            else S.val = clamp01(S.val + d);
+            color_edited();
+        }
+    } else if (S.focus == 4) {
+        if (pressed & B_A) { S.rainbow = !S.rainbow; S.dirty = true; }
+        float d = lx * 0.1f * fdt;
+        if (pad.buttons & B_LEFT) d -= 0.1f * fdt;
+        if (pad.buttons & B_RIGHT) d += 0.1f * fdt;
+        S.rainbow_speed = std::min(0.5f, std::max(0.005f, S.rainbow_speed + d));
+        if (d != 0) S.dirty = true;
+    }
+}
+
+namespace {
+
+void text(ImDrawList *dl, float x, float y, ImU32 c, const char *t, float size = 22.0f)
+{
+    dl->AddText(ImGui::GetFont(), size, ImVec2(x, y), c, t);
+}
+
+void draw_wheel(ImDrawList *dl, float cx, float cy, float R)
+{
+    const int rings = 8, segs = 90;
+    const int quads = rings * segs;
+    for (int k = 0; k < rings; k++) {
+        const float r0 = R * k / rings, r1 = R * (k + 1) / rings;
+        const float s = (k + 0.5f) / rings;
+        for (int i = 0; i < segs; i++) {
+            const float a0 = 2 * kPi * i / segs, a1 = 2 * kPi * (i + 1) / segs;
+            float r, g, b;
+            hsv((i + 0.5f) / segs, s, S.val, r, g, b);
+            const ImU32 col = IM_COL32(int(r * 255), int(g * 255), int(b * 255), 255);
+            dl->AddQuadFilled(ImVec2(cx + std::cos(a0) * r0, cy - std::sin(a0) * r0),
+                           ImVec2(cx + std::cos(a1) * r0, cy - std::sin(a1) * r0),
+                           ImVec2(cx + std::cos(a1) * r1, cy - std::sin(a1) * r1),
+                           ImVec2(cx + std::cos(a0) * r1, cy - std::sin(a0) * r1), col);
+        }
+    }
+    const float a = S.hue * 2 * kPi;
+    const ImVec2 dot(cx + std::cos(a) * S.sat * R, cy - std::sin(a) * S.sat * R);
+    dl->AddCircle(dot, 11, IM_COL32(0, 0, 0, 255), 24, 4.0f);
+    dl->AddCircle(dot, 11, IM_COL32(255, 255, 255, 255), 24, 2.0f);
+}
+
+void draw_slider(ImDrawList *dl, float x, float y, float w, int kind, float value, bool focus, const char *label)
+{
+    const float h = 26;
+    text(dl, x, y - 28, focus ? S.theme.accent : IM_COL32(200, 200, 200, 255), label, 20);
+    if (kind == 0) { // full hue spectrum
+        for (int i = 0; i < 6; i++) {
+            float r0, g0, b0, r1, g1, b1;
+            hsv(i / 6.0f, 1, 1, r0, g0, b0);
+            hsv((i + 1) / 6.0f, 1, 1, r1, g1, b1);
+            const ImU32 c0 = IM_COL32(int(r0 * 255), int(g0 * 255), int(b0 * 255), 255);
+            const ImU32 c1 = IM_COL32(int(r1 * 255), int(g1 * 255), int(b1 * 255), 255);
+            dl->AddRectFilledMultiColor(ImVec2(x + w * i / 6, y), ImVec2(x + w * (i + 1) / 6, y + h), c0, c1, c1, c0);
+        }
+    } else {
+        float r, g, b;
+        hsv(S.hue, 1, 1, r, g, b);
+        const ImU32 full = IM_COL32(int(r * 255), int(g * 255), int(b * 255), 255);
+        const ImU32 lo = kind == 1 ? IM_COL32(255, 255, 255, 255) : IM_COL32(0, 0, 0, 255);
+        dl->AddRectFilledMultiColor(ImVec2(x, y), ImVec2(x + w, y + h), lo, full, full, lo);
+    }
+    const float hx = x + w * value;
+    dl->AddRect(ImVec2(x, y), ImVec2(x + w, y + h), focus ? S.theme.accent : IM_COL32(90, 90, 90, 255), 4.0f, 2.0f, 0);
+    dl->AddRectFilled(ImVec2(hx - 4, y - 5), ImVec2(hx + 4, y + h + 5), IM_COL32(255, 255, 255, 255), 3);
+    dl->AddRect(ImVec2(hx - 4, y - 5), ImVec2(hx + 4, y + h + 5), IM_COL32(0, 0, 0, 255), 3);
+}
+
+} // namespace
+
+void settings_draw(ImDrawList *dl, float w, float h, double)
+{
+    if (!S.open)
+        return;
+    dl->AddRectFilled(ImVec2(0, 0), ImVec2(w, h), IM_COL32(0, 0, 0, 170));
+    const float px0 = 90, py0 = 50, px1 = w - 90, py1 = h - 50;
+    dl->AddRectFilled(ImVec2(px0 + 6, py0 + 8), ImVec2(px1 + 6, py1 + 8), IM_COL32(0, 0, 0, 120), 18);
+    dl->AddRectFilled(ImVec2(px0, py0), ImVec2(px1, py1), S.theme.background, 18);
+    dl->AddRect(ImVec2(px0, py0), ImVec2(px1, py1), S.theme.accent, 18.0f, 3.0f, 0);
+
+    static const char *pages[] = {"Color", "Theme Presets", "About"};
+    for (int i = 0; i < 3; i++) {
+        const float y = py0 + 30 + i * 52;
+        if (i == S.page)
+            dl->AddRectFilled(ImVec2(px0 + 14, y - 6), ImVec2(px0 + 230, y + 36), S.theme.accent, 10);
+        text(dl, px0 + 30, y, i == S.page ? IM_COL32(0, 0, 0, 255) : S.theme.text, pages[i], 24);
+    }
+
+    const float cx0 = px0 + 260;
+    if (S.page == 0) {
+        draw_wheel(dl, cx0 + 170, py0 + 215, 150);
+        const float sx = cx0 + 360, sw = 330;
+        draw_slider(dl, sx, py0 + 70, sw, 0, S.hue, S.focus == 1, "Hue");
+        draw_slider(dl, sx, py0 + 140, sw, 1, S.sat, S.focus == 2, "Saturation");
+        draw_slider(dl, sx, py0 + 210, sw, 2, S.val, S.focus == 3, "Brightness");
+        text(dl, sx, py0 + 262, S.focus == 4 ? S.theme.accent : S.theme.text,
+             S.rainbow ? "Rainbow mode: ON  (A toggles)" : "Rainbow mode: OFF (A toggles)", 20);
+        char sp[48];
+        snprintf(sp, sizeof sp, "Rainbow speed: %.0f%%", S.rainbow_speed * 200.0f);
+        text(dl, sx, py0 + 290, IM_COL32(200, 200, 200, 255), sp, 18);
+        if (S.focus == 0)
+            dl->AddCircle(ImVec2(cx0 + 170, py0 + 215), 158, S.theme.accent, 64, 3);
+
+        const uint32_t c = accent_rgb();
+        char info[96];
+        snprintf(info, sizeof info, "HEX #%06X   RGB %u, %u, %u", c, (c >> 16) & 255, (c >> 8) & 255, c & 255);
+        text(dl, cx0, py0 + 400, S.theme.text, info, 22);
+        snprintf(info, sizeof info, "HSV %.0f deg, %.0f%%, %.0f%%", S.hue * 360, S.sat * 100, S.val * 100);
+        text(dl, cx0, py0 + 430, S.theme.text, info, 22);
+    } else if (S.page == 1) {
+        const int shown = 9;
+        int first = S.preset_cursor - shown / 2;
+        first = std::max(0, std::min(first, kPresetCount - shown));
+        for (int n = 0; n < shown; n++) {
+            const int i = first + n;
+            const float y = py0 + 24 + n * 52;
+            const bool cur = i == S.preset_cursor;
+            if (cur)
+                dl->AddRectFilled(ImVec2(cx0, y - 6), ImVec2(cx0 + 480, y + 38), IM_COL32(255, 255, 255, 30), 10);
+            dl->AddRectFilled(ImVec2(cx0 + 10, y), ImVec2(cx0 + 50, y + 30), rgb(kPresets[i].bg), 6);
+            dl->AddRectFilled(ImVec2(cx0 + 24, y + 6), ImVec2(cx0 + 46, y + 24), rgb(kPresets[i].accent), 4);
+            text(dl, cx0 + 66, y + 2, cur ? S.theme.accent : S.theme.text, kPresets[i].name, 24);
+            if (i == S.preset)
+                text(dl, cx0 + 400, y + 4, S.theme.accent, "active", 20);
+        }
+    } else {
+        text(dl, cx0, py0 + 40, S.theme.text, "Xbox 360 Browser", 30);
+        text(dl, cx0, py0 + 90, IM_COL32(200, 200, 200, 255), "Settings stage 1: color, presets, rainbow.", 22);
+        text(dl, cx0, py0 + 125, IM_COL32(200, 200, 200, 255), "Y opens and closes this menu.", 22);
+    }
+
+    // live preview: a small mock browser using the current theme
+    const float rx0 = px1 - 270, ry0 = py0 + 30;
+    dl->AddRectFilled(ImVec2(rx0, ry0), ImVec2(rx0 + 250, ry0 + 150), S.theme.background, 8);
+    dl->AddRectFilled(ImVec2(rx0, ry0), ImVec2(rx0 + 250, ry0 + 34), S.theme.toolbar, 8);
+    dl->AddRectFilled(ImVec2(rx0 + 8, ry0 + 8), ImVec2(rx0 + 26, ry0 + 26), S.theme.accent, 4);
+    dl->AddRectFilled(ImVec2(rx0 + 34, ry0 + 8), ImVec2(rx0 + 52, ry0 + 26), S.theme.accent, 4);
+    dl->AddRectFilled(ImVec2(rx0 + 62, ry0 + 8), ImVec2(rx0 + 240, ry0 + 26), S.theme.background, 6);
+    text(dl, rx0 + 70, ry0 + 8, S.theme.text, "example.com", 16);
+    text(dl, rx0 + 12, ry0 + 56, S.theme.text, "Page text sample", 18);
+    dl->AddRectFilled(ImVec2(rx0 + 12, ry0 + 90), ImVec2(rx0 + 110, ry0 + 118), S.theme.accent, 8);
+    text(dl, rx0, ry0 + 156, IM_COL32(200, 200, 200, 255), "Live preview", 16);
+
+    text(dl, px0 + 30, py1 - 40, IM_COL32(210, 210, 210, 255),
+         "A Select   B Close   X Reset   Y Close   LB/RB Page   D-pad Move   Sticks Wheel/Slider", 18);
+}

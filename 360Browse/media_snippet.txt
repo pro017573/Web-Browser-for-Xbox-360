@@ -1,0 +1,31 @@
+        {
+            static uint32_t mprev = 0;
+            static const char *kTestVideoUrl =
+                "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4";
+            const uint32_t mb = have_input ? input.gamepad.buttons : 0;
+            const uint32_t mp = mb & ~mprev;
+            mprev = mb;
+            if (!media_active()) {
+                if (mp & INPUT_GAMEPAD_Y)
+                    media_play(kTestVideoUrl);
+            } else {
+                if (mp & INPUT_GAMEPAD_A)
+                    media_toggle_pause(now);
+                if (mp & INPUT_GAMEPAD_B)
+                    media_stop();
+            }
+            if (media_active()) {
+                MediaView mv;
+                if (media_view(mv)) {
+                    float sc = 1280.0f / mv.w;
+                    if (720.0f / mv.h < sc)
+                        sc = 720.0f / mv.h;
+                    const float dw = mv.w * sc, dh = mv.h * sc;
+                    const float x0 = (1280.0f - dw) * 0.5f, y0 = (720.0f - dh) * 0.5f;
+                    ImGui::GetForegroundDrawList()->AddImage((ImTextureID)(intptr_t)mv.tex, ImVec2(x0, y0),
+                                                             ImVec2(x0 + dw, y0 + dh), ImVec2(0, 0),
+                                                             ImVec2(mv.u1, mv.v1));
+                }
+                ImGui::GetForegroundDrawList()->AddText(ImVec2(20, 20), IM_COL32_WHITE, media_status().c_str());
+            }
+        }

@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,9 +132,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles /home/user/xbox-browser/phase3_browser/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles /home/user/xbox-browser/Web360/build2//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -173,6 +173,19 @@ imgui: cmake_check_build_system
 imgui/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui.dir/build.make CMakeFiles/imgui.dir/build
 .PHONY : imgui/fast
+
+#=============================================================================
+# Target rules for targets named quickjs_xbox
+
+# Build rule for target.
+quickjs_xbox: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 quickjs_xbox
+.PHONY : quickjs_xbox
+
+# fast build rule for target.
+quickjs_xbox/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/build
+.PHONY : quickjs_xbox/fast
 
 #=============================================================================
 # Target rules for targets named xbrowser
@@ -422,6 +435,102 @@ home/user/imgui-xenon/imgui_widgets.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui.dir/build.make CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.s
 .PHONY : home/user/imgui-xenon/imgui_widgets.cpp.s
 
+home/user/quickjs/dtoa.obj: home/user/quickjs/dtoa.c.obj
+.PHONY : home/user/quickjs/dtoa.obj
+
+# target to build an object file
+home/user/quickjs/dtoa.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/dtoa.c.obj
+.PHONY : home/user/quickjs/dtoa.c.obj
+
+home/user/quickjs/dtoa.i: home/user/quickjs/dtoa.c.i
+.PHONY : home/user/quickjs/dtoa.i
+
+# target to preprocess a source file
+home/user/quickjs/dtoa.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/dtoa.c.i
+.PHONY : home/user/quickjs/dtoa.c.i
+
+home/user/quickjs/dtoa.s: home/user/quickjs/dtoa.c.s
+.PHONY : home/user/quickjs/dtoa.s
+
+# target to generate assembly for a file
+home/user/quickjs/dtoa.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/dtoa.c.s
+.PHONY : home/user/quickjs/dtoa.c.s
+
+home/user/quickjs/libregexp.obj: home/user/quickjs/libregexp.c.obj
+.PHONY : home/user/quickjs/libregexp.obj
+
+# target to build an object file
+home/user/quickjs/libregexp.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libregexp.c.obj
+.PHONY : home/user/quickjs/libregexp.c.obj
+
+home/user/quickjs/libregexp.i: home/user/quickjs/libregexp.c.i
+.PHONY : home/user/quickjs/libregexp.i
+
+# target to preprocess a source file
+home/user/quickjs/libregexp.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libregexp.c.i
+.PHONY : home/user/quickjs/libregexp.c.i
+
+home/user/quickjs/libregexp.s: home/user/quickjs/libregexp.c.s
+.PHONY : home/user/quickjs/libregexp.s
+
+# target to generate assembly for a file
+home/user/quickjs/libregexp.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libregexp.c.s
+.PHONY : home/user/quickjs/libregexp.c.s
+
+home/user/quickjs/libunicode.obj: home/user/quickjs/libunicode.c.obj
+.PHONY : home/user/quickjs/libunicode.obj
+
+# target to build an object file
+home/user/quickjs/libunicode.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libunicode.c.obj
+.PHONY : home/user/quickjs/libunicode.c.obj
+
+home/user/quickjs/libunicode.i: home/user/quickjs/libunicode.c.i
+.PHONY : home/user/quickjs/libunicode.i
+
+# target to preprocess a source file
+home/user/quickjs/libunicode.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libunicode.c.i
+.PHONY : home/user/quickjs/libunicode.c.i
+
+home/user/quickjs/libunicode.s: home/user/quickjs/libunicode.c.s
+.PHONY : home/user/quickjs/libunicode.s
+
+# target to generate assembly for a file
+home/user/quickjs/libunicode.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/libunicode.c.s
+.PHONY : home/user/quickjs/libunicode.c.s
+
+home/user/quickjs/quickjs.obj: home/user/quickjs/quickjs.c.obj
+.PHONY : home/user/quickjs/quickjs.obj
+
+# target to build an object file
+home/user/quickjs/quickjs.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/quickjs.c.obj
+.PHONY : home/user/quickjs/quickjs.c.obj
+
+home/user/quickjs/quickjs.i: home/user/quickjs/quickjs.c.i
+.PHONY : home/user/quickjs/quickjs.i
+
+# target to preprocess a source file
+home/user/quickjs/quickjs.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/quickjs.c.i
+.PHONY : home/user/quickjs/quickjs.c.i
+
+home/user/quickjs/quickjs.s: home/user/quickjs/quickjs.c.s
+.PHONY : home/user/quickjs/quickjs.s
+
+# target to generate assembly for a file
+home/user/quickjs/quickjs.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/home/user/quickjs/quickjs.c.s
+.PHONY : home/user/quickjs/quickjs.c.s
+
 http.obj: http.cpp.obj
 .PHONY : http.obj
 
@@ -470,6 +579,54 @@ imgdec.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/imgdec.cpp.s
 .PHONY : imgdec.cpp.s
 
+js.obj: js.cpp.obj
+.PHONY : js.obj
+
+# target to build an object file
+js.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/js.cpp.obj
+.PHONY : js.cpp.obj
+
+js.i: js.cpp.i
+.PHONY : js.i
+
+# target to preprocess a source file
+js.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/js.cpp.i
+.PHONY : js.cpp.i
+
+js.s: js.cpp.s
+.PHONY : js.s
+
+# target to generate assembly for a file
+js.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/js.cpp.s
+.PHONY : js.cpp.s
+
+jsprelude.obj: jsprelude.cpp.obj
+.PHONY : jsprelude.obj
+
+# target to build an object file
+jsprelude.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/jsprelude.cpp.obj
+.PHONY : jsprelude.cpp.obj
+
+jsprelude.i: jsprelude.cpp.i
+.PHONY : jsprelude.i
+
+# target to preprocess a source file
+jsprelude.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/jsprelude.cpp.i
+.PHONY : jsprelude.cpp.i
+
+jsprelude.s: jsprelude.cpp.s
+.PHONY : jsprelude.s
+
+# target to generate assembly for a file
+jsprelude.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/jsprelude.cpp.s
+.PHONY : jsprelude.cpp.s
+
 main.obj: main.cpp.obj
 .PHONY : main.obj
 
@@ -494,6 +651,78 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+media.obj: media.cpp.obj
+.PHONY : media.obj
+
+# target to build an object file
+media.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/media.cpp.obj
+.PHONY : media.cpp.obj
+
+media.i: media.cpp.i
+.PHONY : media.i
+
+# target to preprocess a source file
+media.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/media.cpp.i
+.PHONY : media.cpp.i
+
+media.s: media.cpp.s
+.PHONY : media.s
+
+# target to generate assembly for a file
+media.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/media.cpp.s
+.PHONY : media.cpp.s
+
+settings.obj: settings.cpp.obj
+.PHONY : settings.obj
+
+# target to build an object file
+settings.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/settings.cpp.obj
+.PHONY : settings.cpp.obj
+
+settings.i: settings.cpp.i
+.PHONY : settings.i
+
+# target to preprocess a source file
+settings.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/settings.cpp.i
+.PHONY : settings.cpp.i
+
+settings.s: settings.cpp.s
+.PHONY : settings.s
+
+# target to generate assembly for a file
+settings.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/settings.cpp.s
+.PHONY : settings.cpp.s
+
+xbox_shims.obj: xbox_shims.c.obj
+.PHONY : xbox_shims.obj
+
+# target to build an object file
+xbox_shims.c.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/xbox_shims.c.obj
+.PHONY : xbox_shims.c.obj
+
+xbox_shims.i: xbox_shims.c.i
+.PHONY : xbox_shims.i
+
+# target to preprocess a source file
+xbox_shims.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/xbox_shims.c.i
+.PHONY : xbox_shims.c.i
+
+xbox_shims.s: xbox_shims.c.s
+.PHONY : xbox_shims.s
+
+# target to generate assembly for a file
+xbox_shims.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/xbox_shims.c.s
+.PHONY : xbox_shims.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -514,6 +743,7 @@ help:
 	@echo "... mbedtls"
 	@echo "... mbedx509"
 	@echo "... p256m"
+	@echo "... quickjs_xbox"
 	@echo "... xbrowser"
 	@echo "... home/user/imgui-xenon/backends/imgui_impl_xsdk.obj"
 	@echo "... home/user/imgui-xenon/backends/imgui_impl_xsdk.i"
@@ -533,15 +763,42 @@ help:
 	@echo "... home/user/imgui-xenon/imgui_widgets.obj"
 	@echo "... home/user/imgui-xenon/imgui_widgets.i"
 	@echo "... home/user/imgui-xenon/imgui_widgets.s"
+	@echo "... home/user/quickjs/dtoa.obj"
+	@echo "... home/user/quickjs/dtoa.i"
+	@echo "... home/user/quickjs/dtoa.s"
+	@echo "... home/user/quickjs/libregexp.obj"
+	@echo "... home/user/quickjs/libregexp.i"
+	@echo "... home/user/quickjs/libregexp.s"
+	@echo "... home/user/quickjs/libunicode.obj"
+	@echo "... home/user/quickjs/libunicode.i"
+	@echo "... home/user/quickjs/libunicode.s"
+	@echo "... home/user/quickjs/quickjs.obj"
+	@echo "... home/user/quickjs/quickjs.i"
+	@echo "... home/user/quickjs/quickjs.s"
 	@echo "... http.obj"
 	@echo "... http.i"
 	@echo "... http.s"
 	@echo "... imgdec.obj"
 	@echo "... imgdec.i"
 	@echo "... imgdec.s"
+	@echo "... js.obj"
+	@echo "... js.i"
+	@echo "... js.s"
+	@echo "... jsprelude.obj"
+	@echo "... jsprelude.i"
+	@echo "... jsprelude.s"
 	@echo "... main.obj"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... media.obj"
+	@echo "... media.i"
+	@echo "... media.s"
+	@echo "... settings.obj"
+	@echo "... settings.i"
+	@echo "... settings.s"
+	@echo "... xbox_shims.obj"
+	@echo "... xbox_shims.i"
+	@echo "... xbox_shims.s"
 .PHONY : help
 
 

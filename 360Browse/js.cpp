@@ -1,3 +1,4 @@
+int settings_script_seconds(); // from settings.cpp
 #include "js.h"
 
 #include <algorithm>
@@ -278,7 +279,7 @@ JSValue n_parse(JSContext *ctx, JSValueConst, int argc, JSValueConst *argv)
     return JS_NewStringLen(ctx, json.data(), json.size());
 }
 
-int interrupt_handler(JSRuntime *, void *opaque)
+int interrupt_handler(JSContext *, void *opaque)
 {
     return static_cast<JsEngine *>(opaque)->over_deadline() ? 1 : 0;
 }
@@ -308,7 +309,7 @@ bool JsEngine::over_deadline() const
 
 void JsEngine::begin_task()
 {
-    deadline_ = mono_seconds() + kTaskBudgetSeconds;
+    deadline_ = mono_seconds() + (settings_script_seconds() > 0 ? settings_script_seconds() : kTaskBudgetSeconds);
 }
 
 std::string JsEngine::to_string(JSValue v)
@@ -512,7 +513,7 @@ bool JsEngine::begin_page(const std::string &page_url, const std::string &html, 
     end_page();
     if (!ok_)
         return false;
-    const bool has_script = contains_ci(html, "<script");
+    const bool has_script = contains_ci(html, "<script") || contains_ci(html, "<form") || contains_ci(html, "<input");
     const bool has_inline = contains_ci(html, " onclick=") || contains_ci(html, " onsubmit=") ||
                             contains_ci(html, " onchange=") || contains_ci(html, " onload=");
     if (!has_script && !has_inline) {

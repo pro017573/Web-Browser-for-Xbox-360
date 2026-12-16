@@ -39,17 +39,17 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/user/xbox-browser/phase3_browser/build/mbedtls/framework/cmake_install.cmake")
-  include("/home/user/xbox-browser/phase3_browser/build/mbedtls/include/cmake_install.cmake")
-  include("/home/user/xbox-browser/phase3_browser/build/mbedtls/3rdparty/cmake_install.cmake")
-  include("/home/user/xbox-browser/phase3_browser/build/mbedtls/library/cmake_install.cmake")
-  include("/home/user/xbox-browser/phase3_browser/build/mbedtls/pkgconfig/cmake_install.cmake")
+  include("/home/user/xbox-browser/Web360/build2/mbedtls/framework/cmake_install.cmake")
+  include("/home/user/xbox-browser/Web360/build2/mbedtls/include/cmake_install.cmake")
+  include("/home/user/xbox-browser/Web360/build2/mbedtls/3rdparty/cmake_install.cmake")
+  include("/home/user/xbox-browser/Web360/build2/mbedtls/library/cmake_install.cmake")
+  include("/home/user/xbox-browser/Web360/build2/mbedtls/pkgconfig/cmake_install.cmake")
 
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/user/xbox-browser/phase3_browser/build/mbedtls/install_local_manifest.txt"
+  file(WRITE "/home/user/xbox-browser/Web360/build2/mbedtls/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

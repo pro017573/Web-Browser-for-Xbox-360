@@ -1,6 +1,6 @@
 CMakeFiles/xbrowser.dir/http.cpp.obj: \
- /home/user/xbox-browser/phase3_browser/http.cpp \
- /home/user/xbox-browser/phase3_browser/http.h \
+ /home/user/xbox-browser/Web360/http.cpp \
+ /home/user/xbox-browser/Web360/http.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/cstddef \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf/bits/c++config.h \
  /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/powerpc-xsdk-elf/bits/os_defines.h \
@@ -221,4 +221,24 @@ CMakeFiles/xbrowser.dir/http.cpp.obj: \
  /home/user/mbedtls-xenon/include/mbedtls/ecdh.h \
  /home/user/xsdk/include/xsdk/log.h \
  /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include/stdbool.h \
- /home/user/xsdk/include/xsdk/kernel.h /home/user/xsdk/include/xsdk/net.h
+ /home/user/xsdk/include/xsdk/kernel.h /home/user/xsdk/include/xsdk/net.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/memory \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/stl_tempbuf.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/stl_raw_storage_iter.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/align.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/unique_ptr.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/shared_ptr.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/shared_ptr_base.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/allocated_ptr.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/ext/aligned_buffer.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/ext/concurrence.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/exception \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/exception_ptr.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/cxxabi_init_exception.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/nested_exception.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/shared_ptr_atomic.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/atomic_base.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/bits/atomic_lockfree_defines.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/backward/auto_ptr.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/pstl/glue_memory_defs.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/c++/15.3.0/pstl/execution_defs.h

@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 # Include any dependencies generated for this target.
 include CMakeFiles/imgui.dir/depend.make
@@ -75,7 +75,7 @@ CMakeFiles/imgui.dir/codegen:
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj: CMakeFiles/imgui.dir/flags.make
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj: /home/user/imgui-xenon/imgui.cpp
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj: CMakeFiles/imgui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj -MF CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj.d -o CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.obj -c /home/user/imgui-xenon/imgui.cpp
 
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.i: cmake_force
@@ -89,7 +89,7 @@ CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui.cpp.s: cmake_force
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj: CMakeFiles/imgui.dir/flags.make
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj: /home/user/imgui-xenon/imgui_demo.cpp
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj: CMakeFiles/imgui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj -MF CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj.d -o CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.obj -c /home/user/imgui-xenon/imgui_demo.cpp
 
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.i: cmake_force
@@ -103,7 +103,7 @@ CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_demo.cpp.s: cmake_force
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj: CMakeFiles/imgui.dir/flags.make
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj: /home/user/imgui-xenon/imgui_draw.cpp
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj: CMakeFiles/imgui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj -MF CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj.d -o CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.obj -c /home/user/imgui-xenon/imgui_draw.cpp
 
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.i: cmake_force
@@ -117,7 +117,7 @@ CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_draw.cpp.s: cmake_force
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj: CMakeFiles/imgui.dir/flags.make
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj: /home/user/imgui-xenon/imgui_tables.cpp
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj: CMakeFiles/imgui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj -MF CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj.d -o CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj -c /home/user/imgui-xenon/imgui_tables.cpp
 
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.i: cmake_force
@@ -131,7 +131,7 @@ CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.s: cmake_force
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj: CMakeFiles/imgui.dir/flags.make
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj: /home/user/imgui-xenon/imgui_widgets.cpp
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj: CMakeFiles/imgui.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj"
 	/home/user/xsdk-gcc/bin/powerpc-xsdk-elf-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj -MF CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj.d -o CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj -c /home/user/imgui-xenon/imgui_widgets.cpp
 
 CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.i: cmake_force
@@ -160,7 +160,7 @@ libimgui.a: CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_tables.cpp.obj
 libimgui.a: CMakeFiles/imgui.dir/home/user/imgui-xenon/imgui_widgets.cpp.obj
 libimgui.a: CMakeFiles/imgui.dir/build.make
 libimgui.a: CMakeFiles/imgui.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libimgui.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libimgui.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/imgui.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/imgui.dir/link.txt --verbose=$(VERBOSE)
 
@@ -173,6 +173,6 @@ CMakeFiles/imgui.dir/clean:
 .PHONY : CMakeFiles/imgui.dir/clean
 
 CMakeFiles/imgui.dir/depend:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/phase3_browser /home/user/xbox-browser/phase3_browser /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build/CMakeFiles/imgui.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/Web360 /home/user/xbox-browser/Web360 /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2/CMakeFiles/imgui.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/imgui.dir/depend
 

@@ -54,22 +54,24 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 #=============================================================================
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
 all: CMakeFiles/imgui.dir/all
+all: CMakeFiles/quickjs_xbox.dir/all
 all: CMakeFiles/xbrowser.dir/all
 all: mbedtls/all
 .PHONY : all
 
 # The main recursive "codegen" target.
 codegen: CMakeFiles/imgui.dir/codegen
+codegen: CMakeFiles/quickjs_xbox.dir/codegen
 codegen: CMakeFiles/xbrowser.dir/codegen
 codegen: mbedtls/codegen
 .PHONY : codegen
@@ -80,6 +82,7 @@ preinstall: mbedtls/preinstall
 
 # The main recursive "clean" target.
 clean: CMakeFiles/imgui.dir/clean
+clean: CMakeFiles/quickjs_xbox.dir/clean
 clean: CMakeFiles/xbrowser.dir/clean
 clean: mbedtls/clean
 .PHONY : clean
@@ -271,14 +274,14 @@ mbedtls/pkgconfig/clean:
 CMakeFiles/imgui.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui.dir/build.make CMakeFiles/imgui.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui.dir/build.make CMakeFiles/imgui.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=4,5,6,7 "Built target imgui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=3,4,5,6,7 "Built target imgui"
 .PHONY : CMakeFiles/imgui.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/imgui.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/imgui.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : CMakeFiles/imgui.dir/rule
 
 # Convenience name for target.
@@ -288,7 +291,7 @@ imgui: CMakeFiles/imgui.dir/rule
 # codegen rule for target.
 CMakeFiles/imgui.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/imgui.dir/build.make CMakeFiles/imgui.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=4,5,6,7 "Finished codegen for target imgui"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=3,4,5,6,7 "Finished codegen for target imgui"
 .PHONY : CMakeFiles/imgui.dir/codegen
 
 # clean rule for target.
@@ -297,10 +300,43 @@ CMakeFiles/imgui.dir/clean:
 .PHONY : CMakeFiles/imgui.dir/clean
 
 #=============================================================================
+# Target rules for target CMakeFiles/quickjs_xbox.dir
+
+# All Build rule for target.
+CMakeFiles/quickjs_xbox.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=90,91,92 "Built target quickjs_xbox"
+.PHONY : CMakeFiles/quickjs_xbox.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/quickjs_xbox.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/quickjs_xbox.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
+.PHONY : CMakeFiles/quickjs_xbox.dir/rule
+
+# Convenience name for target.
+quickjs_xbox: CMakeFiles/quickjs_xbox.dir/rule
+.PHONY : quickjs_xbox
+
+# codegen rule for target.
+CMakeFiles/quickjs_xbox.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=90,91,92 "Finished codegen for target quickjs_xbox"
+.PHONY : CMakeFiles/quickjs_xbox.dir/codegen
+
+# clean rule for target.
+CMakeFiles/quickjs_xbox.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/quickjs_xbox.dir/build.make CMakeFiles/quickjs_xbox.dir/clean
+.PHONY : CMakeFiles/quickjs_xbox.dir/clean
+
+#=============================================================================
 # Target rules for target CMakeFiles/xbrowser.dir
 
 # All Build rule for target.
 CMakeFiles/xbrowser.dir/all: CMakeFiles/imgui.dir/all
+CMakeFiles/xbrowser.dir/all: CMakeFiles/quickjs_xbox.dir/all
 CMakeFiles/xbrowser.dir/all: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/all
 CMakeFiles/xbrowser.dir/all: mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/all
 CMakeFiles/xbrowser.dir/all: mbedtls/library/CMakeFiles/mbedcrypto.dir/all
@@ -308,14 +344,14 @@ CMakeFiles/xbrowser.dir/all: mbedtls/library/CMakeFiles/mbedx509.dir/all
 CMakeFiles/xbrowser.dir/all: mbedtls/library/CMakeFiles/mbedtls.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=97,98,99,100 "Built target xbrowser"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=93,94,95,96,97,98,99,100 "Built target xbrowser"
 .PHONY : CMakeFiles/xbrowser.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/xbrowser.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 100
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 100
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/xbrowser.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : CMakeFiles/xbrowser.dir/rule
 
 # Convenience name for target.
@@ -325,7 +361,7 @@ xbrowser: CMakeFiles/xbrowser.dir/rule
 # codegen rule for target.
 CMakeFiles/xbrowser.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/xbrowser.dir/build.make CMakeFiles/xbrowser.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=97,98,99,100 "Finished codegen for target xbrowser"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=93,94,95,96,97,98,99,100 "Finished codegen for target xbrowser"
 .PHONY : CMakeFiles/xbrowser.dir/codegen
 
 # clean rule for target.
@@ -340,14 +376,14 @@ CMakeFiles/xbrowser.dir/clean:
 mbedtls/CMakeFiles/apidoc.dir/all:
 	$(MAKE) $(MAKESILENT) -f mbedtls/CMakeFiles/apidoc.dir/build.make mbedtls/CMakeFiles/apidoc.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/CMakeFiles/apidoc.dir/build.make mbedtls/CMakeFiles/apidoc.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num= "Built target apidoc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num= "Built target apidoc"
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/CMakeFiles/apidoc.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/CMakeFiles/apidoc.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/rule
 
 # Convenience name for target.
@@ -357,7 +393,7 @@ apidoc: mbedtls/CMakeFiles/apidoc.dir/rule
 # codegen rule for target.
 mbedtls/CMakeFiles/apidoc.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/CMakeFiles/apidoc.dir/build.make mbedtls/CMakeFiles/apidoc.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num= "Finished codegen for target apidoc"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num= "Finished codegen for target apidoc"
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/codegen
 
 # clean rule for target.
@@ -372,14 +408,14 @@ mbedtls/CMakeFiles/apidoc.dir/clean:
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/all:
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build.make mbedtls/3rdparty/everest/CMakeFiles/everest.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build.make mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=1,2,3 "Built target everest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=1,2 "Built target everest"
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/rule
 
 # Convenience name for target.
@@ -389,7 +425,7 @@ everest: mbedtls/3rdparty/everest/CMakeFiles/everest.dir/rule
 # codegen rule for target.
 mbedtls/3rdparty/everest/CMakeFiles/everest.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/everest/CMakeFiles/everest.dir/build.make mbedtls/3rdparty/everest/CMakeFiles/everest.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=1,2,3 "Finished codegen for target everest"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=1,2 "Finished codegen for target everest"
 .PHONY : mbedtls/3rdparty/everest/CMakeFiles/everest.dir/codegen
 
 # clean rule for target.
@@ -404,14 +440,14 @@ mbedtls/3rdparty/everest/CMakeFiles/everest.dir/clean:
 mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/all:
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/build.make mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/build.make mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=94,95,96 "Built target p256m"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=88,89 "Built target p256m"
 .PHONY : mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/rule
 
 # Convenience name for target.
@@ -421,7 +457,7 @@ p256m: mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/rule
 # codegen rule for target.
 mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/build.make mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=94,95,96 "Finished codegen for target p256m"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=88,89 "Finished codegen for target p256m"
 .PHONY : mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/codegen
 
 # clean rule for target.
@@ -437,14 +473,14 @@ mbedtls/library/CMakeFiles/mbedcrypto.dir/all: mbedtls/3rdparty/everest/CMakeFil
 mbedtls/library/CMakeFiles/mbedcrypto.dir/all: mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/all
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedcrypto.dir/build.make mbedtls/library/CMakeFiles/mbedcrypto.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedcrypto.dir/build.make mbedtls/library/CMakeFiles/mbedcrypto.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71 "Built target mbedcrypto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66 "Built target mbedcrypto"
 .PHONY : mbedtls/library/CMakeFiles/mbedcrypto.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/library/CMakeFiles/mbedcrypto.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 70
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 63
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/library/CMakeFiles/mbedcrypto.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/library/CMakeFiles/mbedcrypto.dir/rule
 
 # Convenience name for target.
@@ -454,7 +490,7 @@ mbedcrypto: mbedtls/library/CMakeFiles/mbedcrypto.dir/rule
 # codegen rule for target.
 mbedtls/library/CMakeFiles/mbedcrypto.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedcrypto.dir/build.make mbedtls/library/CMakeFiles/mbedcrypto.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71 "Finished codegen for target mbedcrypto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66 "Finished codegen for target mbedcrypto"
 .PHONY : mbedtls/library/CMakeFiles/mbedcrypto.dir/codegen
 
 # clean rule for target.
@@ -471,14 +507,14 @@ mbedtls/library/CMakeFiles/mbedx509.dir/all: mbedtls/3rdparty/p256-m/CMakeFiles/
 mbedtls/library/CMakeFiles/mbedx509.dir/all: mbedtls/library/CMakeFiles/mbedcrypto.dir/all
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedx509.dir/build.make mbedtls/library/CMakeFiles/mbedx509.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedx509.dir/build.make mbedtls/library/CMakeFiles/mbedx509.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=87,88,89,90,91,92,93 "Built target mbedx509"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=80,81,82,83,84,85,86,87 "Built target mbedx509"
 .PHONY : mbedtls/library/CMakeFiles/mbedx509.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/library/CMakeFiles/mbedx509.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 77
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 71
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/library/CMakeFiles/mbedx509.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/library/CMakeFiles/mbedx509.dir/rule
 
 # Convenience name for target.
@@ -488,7 +524,7 @@ mbedx509: mbedtls/library/CMakeFiles/mbedx509.dir/rule
 # codegen rule for target.
 mbedtls/library/CMakeFiles/mbedx509.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedx509.dir/build.make mbedtls/library/CMakeFiles/mbedx509.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=87,88,89,90,91,92,93 "Finished codegen for target mbedx509"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=80,81,82,83,84,85,86,87 "Finished codegen for target mbedx509"
 .PHONY : mbedtls/library/CMakeFiles/mbedx509.dir/codegen
 
 # clean rule for target.
@@ -506,14 +542,14 @@ mbedtls/library/CMakeFiles/mbedtls.dir/all: mbedtls/library/CMakeFiles/mbedcrypt
 mbedtls/library/CMakeFiles/mbedtls.dir/all: mbedtls/library/CMakeFiles/mbedx509.dir/all
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedtls.dir/build.make mbedtls/library/CMakeFiles/mbedtls.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedtls.dir/build.make mbedtls/library/CMakeFiles/mbedtls.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82,83,84,85,86 "Built target mbedtls"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=67,68,69,70,71,72,73,74,75,76,77,78,79 "Built target mbedtls"
 .PHONY : mbedtls/library/CMakeFiles/mbedtls.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/library/CMakeFiles/mbedtls.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 92
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 84
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/library/CMakeFiles/mbedtls.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/library/CMakeFiles/mbedtls.dir/rule
 
 # Convenience name for target.
@@ -523,7 +559,7 @@ mbedtls: mbedtls/library/CMakeFiles/mbedtls.dir/rule
 # codegen rule for target.
 mbedtls/library/CMakeFiles/mbedtls.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/mbedtls.dir/build.make mbedtls/library/CMakeFiles/mbedtls.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num=72,73,74,75,76,77,78,79,80,81,82,83,84,85,86 "Finished codegen for target mbedtls"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num=67,68,69,70,71,72,73,74,75,76,77,78,79 "Finished codegen for target mbedtls"
 .PHONY : mbedtls/library/CMakeFiles/mbedtls.dir/codegen
 
 # clean rule for target.
@@ -540,14 +576,14 @@ mbedtls/library/CMakeFiles/lib.dir/all: mbedtls/library/CMakeFiles/mbedx509.dir/
 mbedtls/library/CMakeFiles/lib.dir/all: mbedtls/library/CMakeFiles/mbedtls.dir/all
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/lib.dir/build.make mbedtls/library/CMakeFiles/lib.dir/depend
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/lib.dir/build.make mbedtls/library/CMakeFiles/lib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num= "Built target lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num= "Built target lib"
 .PHONY : mbedtls/library/CMakeFiles/lib.dir/all
 
 # Build rule for subdir invocation for target.
 mbedtls/library/CMakeFiles/lib.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 92
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 84
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 mbedtls/library/CMakeFiles/lib.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/phase3_browser/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/user/xbox-browser/Web360/build2/CMakeFiles 0
 .PHONY : mbedtls/library/CMakeFiles/lib.dir/rule
 
 # Convenience name for target.
@@ -559,7 +595,7 @@ mbedtls/library/CMakeFiles/lib.dir/codegen: mbedtls/library/CMakeFiles/mbedcrypt
 mbedtls/library/CMakeFiles/lib.dir/codegen: mbedtls/library/CMakeFiles/mbedx509.dir/all
 mbedtls/library/CMakeFiles/lib.dir/codegen: mbedtls/library/CMakeFiles/mbedtls.dir/all
 	$(MAKE) $(MAKESILENT) -f mbedtls/library/CMakeFiles/lib.dir/build.make mbedtls/library/CMakeFiles/lib.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/phase3_browser/build/CMakeFiles --progress-num= "Finished codegen for target lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/user/xbox-browser/Web360/build2/CMakeFiles --progress-num= "Finished codegen for target lib"
 .PHONY : mbedtls/library/CMakeFiles/lib.dir/codegen
 
 # clean rule for target.

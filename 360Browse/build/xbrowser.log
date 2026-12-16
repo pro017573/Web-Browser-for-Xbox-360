@@ -1,0 +1,43 @@
+log: game:\xbrowser.log
+log: named after \Device\Mass0\360Browse\build\xbrowser.xex
+log: no net_log.txt beside the .xex, so not over the network
+xbrowser: start (built Dec 15 2026 22:07:34)
+xbrowser: main.cpp was compiled WITH optimization
+display: 1280x720 scaled to the 1360x768 output
+display: the line counter reached 720 after 25251 us
+display: 1280x720 scaled to the 1360x768 output
+display: the line counter reached 720 after 16374 us
+settings: loaded
+worker: network thread started
+http: GET https://www.bing.com/
+tls: the console's clock reads 2026-12-16 05:29:55 UTC (certificates are checked against it)
+tls: ready, certificate verification is REQUIRED
+wallpaper: loaded \Device\Mass0\360Browse\wallpapers\wallpaper6.jpg (500x495)
+keyboard: XamInputGetKeystroke returned 0x000010D2
+settings: loaded
+tls: TLSv1.2 with www.bing.com, TLS-ECDHE-ECDSA-WITH-CHACHA20-POLY1305-SHA256, certificate verified
+http: status 200, 225097 bytes
+perf: network fetch of https://www.bing.com/ took 702 ms (225097 bytes)
+js: engine self-test PASSED: 2,4,6|{"a":1}|true|4|0.30|1|function
+js: this CPU stores typed arrays big-endian
+js: DOM self-test: ok
+img: queued #1 https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_1920x1080.webp
+img: queued #2 https://platform.bing.com/geo/REST/v1/Imagery/Map/RoadVibrant/47.917423,8.074422/7?key=AsSOKo7OOz5VAtfAj0rjgaXlhCrCZI6PGbLj7GCH8IW2HUalyg4BVhqA0z77PRCj&c=en-US&od=2&shading=flat&pp=47.917423,8.074422;S9;Ravenna Bridge, Baden-Württemberg, Germany&st=pp|v:false;lv:false_trs|v:false;lv:false&ml=Basemap,Landmarks&logo=no&mapSize=386,434&da=ro
+img: GET https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_1920x1080.webp
+img: litehtml asked for a picture whose address could not be resolved: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNgYAAAAAMAASsJTYQAAAAASUVORK5CYII="
+http: GET https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_1920x1080.webp
+perf: parse+style 477 ms, layout 2 ms, html 222062 bytes
+nav: showing https://www.bing.com/, title "Search - Microsoft Bing", content height 608 px, built in 504 ms
+tls: TLSv1.2 with www.bing.com, TLS-ECDHE-ECDSA-WITH-CHACHA20-POLY1305-SHA256, certificate verified
+http: status 200, 237374 bytes
+img: reply ok=1 status=200 type="image/webp" 236680 bytes in 1905 ms, first bytes 52 49 46 46, final url https://www.bing.com/th?id=OHR.BlackForest_EN-US3776423690_1920x1080.webp
+img: could not use it: not a JPEG, PNG, GIF, BMP or SVG picture
+img: GET https://platform.bing.com/geo/REST/v1/Imagery/Map/RoadVibrant/47.917423,8.074422/7?key=AsSOKo7OOz5VAtfAj0rjgaXlhCrCZI6PGbLj7GCH8IW2HUalyg4BVhqA0z77PRCj&c=en-US&od=2&shading=flat&pp=47.917423,8.074422;S9;Ravenna Bridge, Baden-Württemberg, Germany&st=pp|v:false;lv:false_trs|v:false;lv:false&ml=Basemap,Landmarks&logo=no&mapSize=386,434&da=ro
+http: GET https://platform.bing.com/geo/REST/v1/Imagery/Map/RoadVibrant/47.917423,8.074422/7?key=AsSOKo7OOz5VAtfAj0rjgaXlhCrCZI6PGbLj7GCH8IW2HUalyg4BVhqA0z77PRCj&c=en-US&od=2&shading=flat&pp=47.917423,8.074422;S9;Ravenna Bridge, Baden-Württemberg, Germany&st=pp|v:false;lv:false_trs|v:false;lv:false&ml=Basemap,Landmarks&logo=no&mapSize=386,434&da=ro
+tls: TLSv1.2 with platform.bing.com, TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384, certificate verified
+http: status 400, 459 bytes
+img: reply ok=1 status=400 type="text/html; charset=us-ascii" 311 bytes in 323 ms, first bytes 3C 21 44 4F, final url https://platform.bing.com/geo/REST/v1/Imagery/Map/RoadVibrant/47.917423,8.074422/7?key=AsSOKo7OOz5VAtfAj0rjgaXlhCrCZI6PGbLj7GCH8IW2HUalyg4BVhqA0z77PRCj&c=en-US&od=2&shading=flat&pp=47.917423,8.074422;S9;Ravenna Bridge, Baden-Württemberg, Germany&st=pp|v:false;lv:false_trs|v:false;lv:false&ml=Basemap,Landmarks&logo=no&mapSize=386,434&da=ro
+img: failed: HTTP 400
+images: layout-only refresh took 3 ms, content height 608 px
+xbrowser: done
+exit: status 0

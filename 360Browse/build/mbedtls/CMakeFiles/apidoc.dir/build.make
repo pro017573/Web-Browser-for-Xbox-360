@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/user/xbox-browser/phase3_browser
+CMAKE_SOURCE_DIR = /home/user/xbox-browser/Web360
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/user/xbox-browser/phase3_browser/build
+CMAKE_BINARY_DIR = /home/user/xbox-browser/Web360/build2
 
 # Utility rule file for apidoc.
 
@@ -81,10 +81,10 @@ mbedtls/CMakeFiles/apidoc.dir/build: apidoc
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/build
 
 mbedtls/CMakeFiles/apidoc.dir/clean:
-	cd /home/user/xbox-browser/phase3_browser/build/mbedtls && $(CMAKE_COMMAND) -P CMakeFiles/apidoc.dir/cmake_clean.cmake
+	cd /home/user/xbox-browser/Web360/build2/mbedtls && $(CMAKE_COMMAND) -P CMakeFiles/apidoc.dir/cmake_clean.cmake
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/clean
 
 mbedtls/CMakeFiles/apidoc.dir/depend:
-	cd /home/user/xbox-browser/phase3_browser/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/phase3_browser /home/user/mbedtls-xenon /home/user/xbox-browser/phase3_browser/build /home/user/xbox-browser/phase3_browser/build/mbedtls /home/user/xbox-browser/phase3_browser/build/mbedtls/CMakeFiles/apidoc.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd /home/user/xbox-browser/Web360/build2 && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/user/xbox-browser/Web360 /home/user/mbedtls-xenon /home/user/xbox-browser/Web360/build2 /home/user/xbox-browser/Web360/build2/mbedtls /home/user/xbox-browser/Web360/build2/mbedtls/CMakeFiles/apidoc.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : mbedtls/CMakeFiles/apidoc.dir/depend
 

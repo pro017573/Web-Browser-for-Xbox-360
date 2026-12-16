@@ -1,0 +1,21 @@
+CMakeFiles/xbrowser.dir/xbox_shims.c.obj: \
+ /home/user/xbox-browser/Web360/xbox_shims.c \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/string.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/_ansi.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/newlib.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/_newlib_version.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/config.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/machine/ieeefp.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/features.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/reent.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/_ansi.h \
+ /home/user/xsdk-gcc/lib/gcc/powerpc-xsdk-elf/15.3.0/include/stddef.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/cdefs.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/machine/_default_types.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/_types.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/machine/_types.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/lock.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/_locale.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/strings.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/string.h \
+ /home/user/xsdk-gcc/powerpc-xsdk-elf/include/sys/times.h
